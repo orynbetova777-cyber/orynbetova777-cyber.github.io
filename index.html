@@ -186,6 +186,9 @@ section.block { padding: clamp(72px, 9vw, 128px) 0 0; scroll-margin-top: 70px; }
 .case:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgb(19 19 23 / .35); }
 .case-stage { order: 2; position: relative; height: clamp(360px, 36vw, 460px); background: var(--stage); margin: 10px; border-radius: calc(var(--r-lg) - 8px); overflow: hidden; }
 .case-stage::before { content: ""; position: absolute; left: 50%; top: 58%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .5; filter: blur(10px); }
+.case-stage.mk { background: #EEE9F8; }
+.case-stage.mk::before { display: none; }
+.case-stage.mk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
 .case.joozim { --glow: rgb(255 184 0 / .55); --brand: var(--joozim); }
 .case.qt { --glow: rgb(230 74 52 / .4); --brand: var(--qt); }
 .case.pmu { --glow: rgb(130 112 99 / .45); --brand: var(--pmu); }
@@ -384,10 +387,8 @@ footer .who { display: inline-flex; align-items: center; gap: 8px; }
       </div>
       <div class="cases">
         <a class="case joozim" href="joozim/">
-          <div class="case-stage" aria-hidden="true">
-            <div class="ph l"><img src="joozim/img/order-manager.webp" alt="" loading="lazy"></div>
-            <div class="ph c"><img src="joozim/img/home-full.webp" alt="" loading="lazy"></div>
-            <div class="ph r"><img src="joozim/img/rep-map.webp" alt="" loading="lazy"></div>
+          <div class="case-stage mk" aria-hidden="true">
+            <img src="joozim/img/cover-boxes.webp" srcset="joozim/img/cover-boxes-m.webp 900w, joozim/img/cover-boxes.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="2000" alt="" loading="lazy">
           </div>
           <div class="case-body">
             <div class="case-top"><span class="label row"><span class="dot joozim"></span>01 · B2B</span></div>
