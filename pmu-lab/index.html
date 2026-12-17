@@ -1095,11 +1095,13 @@ html, body { overflow-x: clip; }
 /* reading progress */
 .top .progress { position: absolute; left: 0; right: 0; bottom: -1px; width: auto; height: 4px; background: rgb(19 19 23 / .06); transform: none; pointer-events: none; }
 .top .progress::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%); background: var(--cu); border-radius: 0 4px 4px 0; box-shadow: 0 0 10px color-mix(in srgb, var(--cu) 55%, transparent); }
-/* home link */
-.top .me.home { display: inline-flex; align-items: center; gap: 10px; }
-.top .me.home .hm-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--ink, #131317); border: 1px solid rgb(19 19 23 / .12); box-shadow: inset 0 -1.5px 0 rgb(19 19 23 / .06), 0 4px 10px -4px rgb(19 19 23 / .25); transition: transform .35s cubic-bezier(.16,1,.3,1), background .25s, color .25s; }
-.top .me.home:hover .hm-ic { background: var(--cu); color: #fff; border-color: transparent; transform: translateX(-3px); }
-.top .me.home .dot { display: none; }
+/* home link: breadcrumb */
+.crumb-top { display: inline-flex; align-items: center; gap: 10px; font: 500 15px/1 var(--body, inherit); white-space: nowrap; }
+.crumb-top .me.home { display: inline; font: inherit; letter-spacing: 0; color: rgb(19 19 23 / .5); text-decoration: none; transition: color .2s; }
+.crumb-top .me.home:hover { color: var(--ink, #131317); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.crumb-top .sep { color: rgb(19 19 23 / .25); }
+.crumb-top .crumb-cur { color: var(--ink, #131317); }
+@media (max-width: 600px) { .crumb-top { font-size: 14px; gap: 7px; } }
 /* back to top */
 .to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 60; width: 60px; height: 60px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center;
   background: linear-gradient(180deg, #fff 0%, #f1f1f4 100%); color: #131317;
@@ -1113,14 +1115,14 @@ html, body { overflow-x: clip; }
 .to-top .ring .val { stroke: var(--cu); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: calc(163.4 * (1 - var(--p, 0))); }
 .to-top .up { position: relative; transition: transform .3s cubic-bezier(.16,1,.3,1); }
 .to-top:hover .up { transform: translateY(-2px); }
-@media (max-width: 600px) { .to-top { width: 52px; height: 52px; } .top .me.home .hm-ic { width: 30px; height: 30px; } }
+@media (max-width: 600px) { .to-top { width: 52px; height: 52px; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="top-in">
-    <a class="me home" href="../" title="На главную / Home"><span class="hm-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><span class="ru">Дана Орынбетова</span><span class="en">Dana Orynbetova</span></a>
+    <nav class="crumb-top" aria-label="Навигация / Breadcrumb"><a class="me home" href="../" title="На главную / Home"><span class="ru">Дана Орынбетова</span><span class="en">Dana Orynbetova</span></a><span class="sep" aria-hidden="true">/</span><span class="crumb-cur">PMU LAB</span></nav>
     <nav class="nav" aria-label="Разделы / Sections">
       <button type="button" data-go="context"><span class="ru">Контекст</span><span class="en">Context</span></button>
       <button type="button" data-go="research"><span class="ru">Исследование</span><span class="en">Research</span></button>
