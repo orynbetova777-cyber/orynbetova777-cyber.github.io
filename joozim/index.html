@@ -180,11 +180,11 @@ section.block { padding: clamp(72px, 9vw, 128px) 0 0; scroll-margin-top: 70px; }
 .stepc .n { display: flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--mono); color: var(--muted); }
 .stepc b { font: 600 16px/1.25 var(--body); }
 .stepc span.d { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
-.stepc.final { background: var(--ink); box-shadow: none; }
-.stepc.final b, .stepc.final .d, .stepc.final .n { color: #fff; }
+.stepc.final { background: #F1EAFF; box-shadow: 0 0 0 1px #732BF5; }
+.stepc.final b { color: var(--ink); } .stepc.final .d, .stepc.final .n { color: var(--muted); }
 
 .who-tag { display: none; justify-self: start; margin-bottom: 4px; padding: 4px 8px; border-radius: 6px; background: var(--bg); font: 500 11px/1 var(--mono); color: var(--muted); }
-.stepc.final .who-tag { background: rgb(255 255 255 / .12); color: rgb(255 255 255 / .7); }
+.stepc.final .who-tag { background: #fff; color: var(--muted); }
 .flowsvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
 .flowsvg path { fill: none; stroke: #B4B4BF; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 6; animation: dash 1.4s linear infinite; }
 @keyframes dash { to { stroke-dashoffset: -22; } }
@@ -238,17 +238,18 @@ section.block { padding: clamp(72px, 9vw, 128px) 0 0; scroll-margin-top: 70px; }
 .switch i { font-style: normal; font-family: var(--mono); color: var(--ink); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); align-items: stretch; }
 .big { border-radius: 18px; padding: 18px; display: grid; gap: 12px; align-content: start; }
-.big.app { background: var(--ink); color: #fff; }
+.big.app { background: #F1EAFF; color: var(--ink); }
 .big.sales { background: var(--bg); }
 .big .head2 { display: flex; align-items: center; gap: 12px; }
 .big .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 600 15px/1 var(--display); }
-.big.app .ic { background: rgb(255 255 255 / .1); }
+.big.app .ic { background: #fff; }
+.big.app .ic img { width: 26px; height: 26px; display: block; }
 .big.sales .ic { background: var(--yellow); color: var(--ink); }
 .big b { font: 600 20px/1.15 var(--display); letter-spacing: -.02em; }
 .big small { display: block; font-size: 13px; opacity: .65; margin-top: 3px; }
 .big ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .big li { padding: 9px 0; border-top: 1px solid rgb(19 19 23 / .08); font-size: 13.5px; line-height: 1.4; }
-.big.app li { border-top-color: rgb(255 255 255 / .1); }
+.big.app li { border-top-color: rgb(115 43 245 / .14); }
 .big li:first-child { border-top: 0; }
 .wire { position: relative; display: grid; align-content: center; justify-items: center; gap: 8px; }
 .wire::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, #B4B4BF 0 6px, transparent 6px 12px); background-size: 24px 2px; animation: wire 1.2s linear infinite; }
@@ -280,7 +281,7 @@ section.block { padding: clamp(72px, 9vw, 128px) 0 0; scroll-margin-top: 70px; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .grid line { stroke: var(--line); stroke-width: 1; }
 .chart .axis text { fill: var(--muted); font: 400 11px var(--mono); }
-.chart .bar { fill: var(--ink); }
+.chart .bar { fill: #CDB8FF; }
 .chart .bar.peak-bar { fill: var(--yellow); }
 .chart .hit { fill: transparent; cursor: pointer; }
 .chart .peak text { fill: var(--ink); font: 600 13px var(--body); }
@@ -657,7 +658,7 @@ footer .line { border-top: 1px solid var(--line); }
           <span class="label row"><span class="dot"></span><span class="ru">Стало · связанная система</span><span class="en">After · one connected system</span></span>
           <div class="pair">
             <div class="big app">
-              <div class="head2"><span class="ic">J</span><span><b>Joozim</b><small class="ru">приложение</small><small class="en">the app</small></span></div>
+              <div class="head2"><span class="ic"><img src="img/logo-mark.svg" width="26" height="26" alt=""></span><span><b>Joozim</b><small class="ru">приложение</small><small class="en">the app</small></span></div>
               <ul>
                 <li><span class="ru">Магазины оформляют заказы</span><span class="en">Stores place orders</span></li>
                 <li><span class="ru">Торговый входит под своим именем</span><span class="en">Reps sign in under their own name</span></li>
