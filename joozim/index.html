@@ -373,7 +373,16 @@ footer .line { border-top: 1px solid var(--line); }
 }
 </style>
 <style id="site-cursor">@media (pointer: fine) { html, body { cursor: url("/cursor.svg?v=4") 7 5, auto; } a, button, [role="button"], [role="tab"], label, summary, select, .dd-btn, .dd-opt, .case { cursor: url("/cursor-link.svg?v=4") 7 5, pointer; } input, textarea { cursor: text; } }</style>
-<style id="jbm">@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}</style>
+<style id="jbm">@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+.pair { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); }
+.wire .sync { position: relative; z-index: 1; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: #732BF5; box-shadow: 0 0 0 1px #E3D8FF; }
+.pair-note { margin: 4px 0 0; font: 500 12px/1.4 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.big .ic { width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
+.big.app .ic img { width: 22px; height: 22px; }
+.big .head2 { gap: 10px; }
+.big b { font-size: 18px; white-space: nowrap; }
+@media (max-width: 760px) { .wire .sync { transform: rotate(90deg); } }
+</style>
 <link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=4" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 </head>
 <body>
@@ -665,11 +674,7 @@ footer .line { border-top: 1px solid var(--line); }
                 <li><span class="ru">Визиты, точки и заявки на месте</span><span class="en">Visits, stores and orders on site</span></li>
               </ul>
             </div>
-            <div class="wire" aria-hidden="true">
-              <span class="ru">визиты</span><span class="en">visits</span>
-              <span class="ru">точки</span><span class="en">stores</span>
-              <span class="ru">заявки</span><span class="en">orders</span>
-            </div>
+            <div class="wire" aria-hidden="true"><i class="sync"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg></i></div>
             <div class="big sales">
               <div class="head2"><span class="ic">S</span><span><b>Joozim Sales</b><small class="ru">аналитика</small><small class="en">analytics</small></span></div>
               <ul>
@@ -679,6 +684,7 @@ footer .line { border-top: 1px solid var(--line); }
               </ul>
             </div>
           </div>
+          <p class="pair-note"><span class="ru">Синхронизируются: визиты · точки · заявки</span><span class="en">Synced: visits · stores · orders</span></p>
         </div>
 
       </div>
