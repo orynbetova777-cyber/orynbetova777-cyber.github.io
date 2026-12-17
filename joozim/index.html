@@ -284,7 +284,8 @@ section.block { padding: clamp(72px, 9vw, 128px) 0 0; scroll-margin-top: 70px; }
 .chart .bar { fill: #CBCBD2; }
 .chart .bar.peak-bar { fill: var(--yellow); }
 .chart .hit { fill: transparent; cursor: pointer; }
-.chart .peak text { fill: var(--ink); font: 600 13px var(--body); }
+.chart .peak text { fill: var(--ink); font: 600 12.5px var(--body); }
+.chart .peak rect { fill: #FFF4D1; stroke: rgb(255 184 0 / .45); stroke-width: 1; }
 .chart .peak line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
 .tip { position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); background: var(--ink); color: #fff; padding: 8px 10px; border-radius: 10px; font: 500 12.5px/1.3 var(--body); white-space: nowrap; opacity: 0; transition: opacity .15s; }
 .tip small { display: block; font: 400 11px/1.3 var(--mono); opacity: .65; }
@@ -1058,11 +1059,15 @@ footer .line { border-top: 1px solid var(--line); }
     var pi = 0; days.forEach(function (x, i) { if (x.v > days[pi].v) pi = i; });
     var px = m.l + bw * pi + bw / 2, py = m.t + ih - (days[pi].v / max) * ih;
     var g = el("g", { "class": "peak" });
-    var lbl = el("text", { x: px - 6, y: py - 10, "text-anchor": "end" });
+    var pill = el("rect", { rx: 12, ry: 12, height: 24 });
+    var lbl = el("text", { "text-anchor": "end", "dominant-baseline": "central" });
     lbl.textContent = (lang === "ru" ? "рекорд · " : "record · ") + days[pi].v;
-    g.appendChild(lbl);
+    g.appendChild(pill); g.appendChild(lbl);
     svg.appendChild(g);
     holder.appendChild(svg);
+    var tw = lbl.getBBox().width, pw = tw + 22, pr = px - w / 2 - 8, pcy = py + 12;
+    pill.setAttribute("x", pr - pw); pill.setAttribute("y", pcy - 12); pill.setAttribute("width", pw);
+    lbl.setAttribute("x", pr - 11); lbl.setAttribute("y", pcy);
   }
   window.__drawChart = drawChart;
   addEventListener("resize", drawChart);
