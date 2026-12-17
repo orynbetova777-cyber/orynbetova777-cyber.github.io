@@ -303,6 +303,9 @@ footer .who { display: inline-flex; align-items: center; gap: 8px; }
 @media (hover: none) { .case:hover .stg, .case:hover .go { transform: none; } .case:hover { box-shadow: 0 1px 2px rgb(19 19 23 / .02); } }
 @media (prefers-reduced-motion: reduce) { .stg, .go, .go svg, .case { transition: none; } .case:hover .stg { transform: none; } }
 
+
+/* spacing system: title → text */
+.hero-text h1 + .lead { margin-top: 14px; }
 </style>
 <style id="site-cursor">@media (pointer: fine) { html, body { cursor: url("/cursor.svg?v=4") 7 5, auto; } a, button, [role="button"], [role="tab"], label, summary, select, .dd-btn, .dd-opt, .case { cursor: url("/cursor-link.svg?v=4") 7 5, pointer; } input, textarea { cursor: text; } }</style>
 <style id="jbm">@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}</style>

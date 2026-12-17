@@ -1065,6 +1065,12 @@ html, body { overflow-x: clip; }
 .th-word { white-space: nowrap; display: block; width: 100%; }
 @media (max-width: 600px) { #portfolio .disp { white-space: normal; font-size: clamp(26px, 8.4vw, 36px); } }
 .th-word { line-height: .95; }
+
+/* spacing system: title → text */
+.ov-lead > h2 + p { margin-top: 9px; }
+.how .plate > h3 { margin-bottom: -5px; }
+.slider .slide figcaption > b + span { margin-top: -1px; }
+.ctiles .ct .ct-txt { row-gap: 10px; }
 </style>
 <style id="site-cursor">@media (pointer: fine) { html, body { cursor: url("/cursor.svg?v=4") 7 5, auto; } a, button, [role="button"], [role="tab"], label, summary, select, .dd-btn, .dd-opt, .case { cursor: url("/cursor-link.svg?v=4") 7 5, pointer; } input, textarea { cursor: text; } }</style>
 <style id="jbm">@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}</style>
