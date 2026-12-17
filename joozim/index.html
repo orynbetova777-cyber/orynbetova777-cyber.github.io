@@ -819,10 +819,6 @@ footer .line { border-top: 1px solid var(--line); }
             <span class="legend"><i></i><span class="ru">заказов в день</span><span class="en">orders per day</span></span>
           </div>
           <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
-          <details class="table">
-            <summary><span class="ru">Показать данные таблицей</span><span class="en">Show data as a table</span></summary>
-            <table id="chart-table"><thead><tr><th><span class="ru">Дата</span><span class="en">Date</span></th><th><span class="ru">Заказы</span><span class="en">Orders</span></th></tr></thead><tbody></tbody></table>
-          </details>
           <p class="cap" style="text-align:left"><span class="ru">Источник: админ-панель Joozim, Талдыкорган</span><span class="en">Source: Joozim admin panel, Taldykorgan</span></p>
         </div>
       </div>
@@ -1016,12 +1012,6 @@ footer .line { border-top: 1px solid var(--line); }
   }
   var mon = { ru: ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"], en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] };
   function fmt(d, l) { return l === "ru" ? d.getUTCDate() + " " + mon.ru[d.getUTCMonth()] : mon.en[d.getUTCMonth()] + " " + d.getUTCDate(); }
-  var tb = document.querySelector("#chart-table tbody");
-  days.filter(function (x) { return x.v > 0; }).forEach(function (x) {
-    var tr = document.createElement("tr");
-    tr.innerHTML = '<td><span class="ru">' + fmt(x.d, "ru") + '</span><span class="en">' + fmt(x.d, "en") + "</span></td><td>" + x.v + "</td>";
-    tb.appendChild(tr);
-  });
 
   var holder = document.getElementById("chart"), tip = document.getElementById("tip");
   var NS = "http://www.w3.org/2000/svg";
