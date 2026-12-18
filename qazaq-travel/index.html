@@ -476,9 +476,10 @@ footer .line { border-top: 1px solid var(--line); }
 .device.scroll::-webkit-scrollbar { display: none; }
 .scroll-box { --sh: #E64A34; border-radius: 26px; transition: box-shadow .6s cubic-bezier(.16,1,.3,1); }
 .scroll-box.demo { box-shadow: 0 0 0 2px var(--sh), 0 0 0 7px color-mix(in srgb, var(--sh) 18%, transparent), 0 16px 34px -14px color-mix(in srgb, var(--sh) 55%, transparent); }
-.scroll-box .sh-hand { position: absolute; left: 50%; top: 62%; margin-left: -14px; pointer-events: none; opacity: 0; transform: translateY(0) scale(.9); filter: drop-shadow(0 6px 10px rgb(19 19 23 / .28)); transition: opacity .35s ease, transform .35s ease; z-index: 2; }
+.scroll-box .sh-hand { position: absolute; left: 50%; top: 76%; margin-left: -14px; pointer-events: none; opacity: 0; transform: translateY(0) scale(.9); filter: drop-shadow(0 6px 10px rgb(19 19 23 / .28)); transition: opacity .35s ease, transform .35s ease; z-index: 2; }
 .scroll-box .sh-hand.on { opacity: 1; transform: translateY(0) scale(1); }
 .scroll-box .sh-hand.press { transform: translateY(0) scale(.92); }
+.scroll-box .sh-hand.drag { transition: opacity .35s ease; }
 </style>
 </head>
 <body>
@@ -906,31 +907,38 @@ footer .line { border-top: 1px solid var(--line); }
   var boxes=[].slice.call(document.querySelectorAll(".scroll-box")); if(!boxes.length) return;
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-  function tween(dur,fn){return new Promise(function(res){var t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);fn(ease(p));if(p<1)requestAnimationFrame(st);else res();}requestAnimationFrame(st);});}
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)});}
   boxes.forEach(function(box){
-    var sc=box.querySelector(".device.scroll"), hand=box.querySelector(".sh-hand"), stop=false, ran=false;
-    ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){sc.addEventListener(ev,function(){stop=true;box.classList.remove("demo");if(hand){hand.classList.remove("on","press");hand.style.transform="";}},{passive:true});});
+    var sc=box.querySelector(".device.scroll"), hand=box.querySelector(".sh-hand"), token=0, running=false, userTouched=false;
+    function reset(){token++;running=false;box.classList.remove("demo");if(hand){hand.classList.remove("on","press","drag");hand.style.transform="";}}
+    ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){sc.addEventListener(ev,function(){userTouched=true;reset();},{passive:true});});
+    function tween(dur,my,fn){return new Promise(function(res){var t0=null;function st(t){if(my!==token)return res(false);if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);fn(ease(p));if(p<1)requestAnimationFrame(st);else res(true);}requestAnimationFrame(st);});}
     async function run(){
-      if(ran||stop) return; ran=true;
-      box.classList.add("demo");
-      if(reduce||!hand){await wait(1800);box.classList.remove("demo");return;}
-      var dist=Math.min(sc.scrollHeight-sc.clientHeight, sc.clientHeight*.75);
-      hand.classList.add("on"); await wait(450); if(stop) return;
-      hand.classList.add("press"); await wait(220); if(stop) return;
-      await tween(1900,function(p){if(stop)return; sc.scrollTop=dist*p; hand.style.transform="translateY("+(-90*p)+"px) scale(.92)";});
-      if(stop) return;
-      hand.classList.remove("press"); hand.style.transform="translateY(-90px) scale(1)"; await wait(500);
-      hand.classList.remove("on"); await wait(300); hand.style.transform="";
-      await wait(400); if(stop) return;
-      await tween(1300,function(p){if(stop)return; sc.scrollTop=dist*(1-p);});
-      box.classList.remove("demo");
+      if(running) return; running=true; var my=++token; userTouched=false;
+      sc.scrollTop=0; box.classList.add("demo");
+      if(reduce||!hand){await wait(1800); if(my===token){box.classList.remove("demo");running=false;} return;}
+      var travel=Math.min(sc.scrollHeight-sc.clientHeight, sc.clientHeight*.55);
+      hand.classList.add("on"); await wait(450); if(my!==token) return;
+      hand.classList.add("press"); await wait(200); if(my!==token) return;
+      hand.classList.add("drag");
+      /* finger and content move together, 1:1 like a real swipe */
+      if(!await tween(1900,my,function(p){var y=travel*p; sc.scrollTop=y; hand.style.transform="translateY("+(-y)+"px) scale(.92)";})) return;
+      hand.classList.remove("drag","press"); hand.style.transform="translateY("+(-travel)+"px) scale(1)"; await wait(450); if(my!==token) return;
+      hand.classList.remove("on"); await wait(350); if(my!==token) return; hand.style.transform="";
+      await wait(300); if(my!==token) return;
+      if(!await tween(1200,my,function(p){sc.scrollTop=travel*(1-p);})) return;
+      box.classList.remove("demo"); running=false;
     }
-    box._run=run;
+    box._run=run; box._reset=reset;
   });
   if(!("IntersectionObserver" in window)) return;
-  var queue=0;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var b=e.target;io.unobserve(b);setTimeout(function(){b._run();},400+(queue++)*900);}});},{threshold:.7});
+  var io=new IntersectionObserver(function(es){
+    var vis=es.filter(function(e){return e.isIntersecting;}), k=0;
+    es.forEach(function(e){var b=e.target;
+      if(e.isIntersecting){ clearTimeout(b._t); b._t=setTimeout(function(){b._run();},400+(k++)*900); }
+      else { clearTimeout(b._t); b._reset(); }
+    });
+  },{threshold:.7});
   boxes.forEach(function(b){io.observe(b);});
 })();
 </script>
