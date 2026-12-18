@@ -517,26 +517,22 @@ footer .line { border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .ba-chat { grid-template-columns: 1fr; } .ba-chat .bub { max-width: 94%; } }
 @media (prefers-reduced-motion: reduce) { .ba-chat .bub { opacity: 1; transform: none; transition: none; } }
 
-/* research: four sources converge into the insight */
-.rs-conv { display: grid; grid-template-columns: minmax(0, 1fr) clamp(70px, 9vw, 130px) minmax(0, 1.3fr); align-items: stretch; margin-top: clamp(28px, 4vw, 48px); }
-.rs-conv .src { display: grid; gap: 12px; align-content: center; }
-.rs-conv .s { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; padding: 16px 20px; background: #fff; border-radius: 20px; border: 1px solid rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 19 23 / .05), 0 10px 28px -12px rgb(19 19 23 / .16); opacity: 0; transform: translateX(-10px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
-.rs-conv .s:nth-child(2) { transition-delay: .1s; } .rs-conv .s:nth-child(3) { transition-delay: .2s; } .rs-conv .s:nth-child(4) { transition-delay: .3s; }
-.rs-conv.in .s { opacity: 1; transform: none; }
-.rs-conv .s .n { width: 38px; height: 38px; border-radius: 11px; background: #F1EAFF; color: #732BF5; display: grid; place-items: center; }
-.rs-conv .s b { display: block; font: 600 17px/1.25 Geologica, system-ui, sans-serif; color: #131317; }
-.rs-conv .s small { display: block; margin-top: 3px; font-size: 13.5px; color: #6E6E78; line-height: 1.35; }
-.rs-conv .mid { position: relative; }
-.rs-conv .mid svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.rs-conv .mid path { fill: none; stroke: #D9C8FF; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1) .35s; }
-.rs-conv.in .mid path { stroke-dashoffset: 0; }
-.rs-conv .ins { align-self: center; padding: clamp(24px, 3vw, 36px); border-radius: 24px; background: linear-gradient(160deg, #8A4FFB, #732BF5); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 20px 40px -20px rgb(115 43 245 / .7); opacity: 0; transform: translateX(-12px); transition: opacity .8s cubic-bezier(.16,1,.3,1) 1.2s, transform .8s cubic-bezier(.16,1,.3,1) 1.2s; }
-.rs-conv.in .ins { opacity: 1; transform: none; }
-.rs-conv .ins .label { color: rgb(255 255 255 / .78); }
-.rs-conv .ins h3 { font: 600 clamp(22px, 2.3vw, 30px)/1.2 Geologica, system-ui, sans-serif; letter-spacing: -.015em; margin: 14px 0 12px; color: #fff; }
-.rs-conv .ins p { margin: 0; font-size: 16px; line-height: 1.55; color: rgb(255 255 255 / .88); }
-@media (max-width: 900px) { .rs-conv { grid-template-columns: 1fr; gap: 14px; } .rs-conv .mid { display: none; } .rs-conv .ins { transition-delay: .4s; } }
-@media (prefers-reduced-motion: reduce) { .rs-conv * { transition: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; } }
+/* research: methods as tabs + insight */
+.rs-tabs { margin-top: clamp(28px, 4vw, 48px); }
+.rs-tabs .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.rs-tabs .tabs button { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; border: 1px solid rgb(19 19 23 / .1); background: linear-gradient(180deg, #fff, #f6f6f8); font: 500 15px Onest, system-ui, sans-serif; color: #131317; cursor: pointer; box-shadow: inset 0 1px 0 #fff, 0 4px 12px -8px rgb(19 19 23 / .25); transition: background .3s, color .3s, border-color .3s, box-shadow .3s, transform .3s cubic-bezier(.16,1,.3,1); }
+.rs-tabs .tabs button:hover { transform: translateY(-1px); }
+.rs-tabs .tabs button i { font: 500 12px "JetBrains Mono", monospace; color: #9A9AA3; font-style: normal; }
+.rs-tabs .tabs button.on { background: linear-gradient(180deg, #8A4FFB, #732BF5); color: #fff; border-color: #732BF5; box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -2px 0 rgb(0 0 0 / .15), 0 8px 18px -10px rgb(115 43 245 / .7); }
+.rs-tabs .tabs button.on i { color: rgb(255 255 255 / .75); }
+.rs-tabs .pane { margin-top: 14px; display: grid; padding: 24px 26px; min-height: 96px; background: #fff; border-radius: 22px; border: 1px solid rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 19 23 / .05), 0 10px 28px -12px rgb(19 19 23 / .16); }
+.rs-tabs .pn { grid-area: 1 / 1; margin: 0; font-size: 18px; line-height: 1.5; color: #131317; opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .4s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+.rs-tabs .pn.on { opacity: 1; transform: none; pointer-events: auto; }
+.rs-tabs .ins { margin-top: 14px; padding: clamp(24px, 3vw, 34px); border-radius: 24px; background: linear-gradient(120deg, #FFF7DE, #F6F1FF); display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; }
+.rs-tabs .bulb { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(180deg, #FFC93D, #FFB800); display: grid; place-items: center; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 10px 20px -10px rgb(255 184 0 / .9); }
+.rs-tabs .ins h3 { font: 600 clamp(22px, 2.3vw, 30px)/1.2 Geologica, system-ui, sans-serif; letter-spacing: -.015em; margin: 10px 0; color: #131317; }
+.rs-tabs .ins p { margin: 0; font-size: 16px; line-height: 1.55; color: #55555E; max-width: 46em; }
+@media (max-width: 600px) { .rs-tabs .ins { grid-template-columns: 1fr; } .rs-tabs .tabs button { padding: 10px 14px; font-size: 14px; } .rs-tabs .pn { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -643,14 +639,14 @@ footer .line { border-top: 1px solid var(--line); }
         <span class="label">02 <span class="dot"></span> <span class="ru">Исследование</span><span class="en">Research</span></span>
         <h2><span class="ru">Что мы узнали у магазинов</span><span class="en">What we learned from stores</span></h2>
       </div>
-      <div class="rs-conv" id="rs-conv">
-        <div class="src"><div class="s"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg></span><div><b><span class="ru">Выезды в магазины</span><span class="en">Store visits</span></b><small><span class="ru">как магазины заказывают сейчас</span><span class="en">how stores order today</span></small></div></div><div class="s"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-6 2 2-6a8 8 0 1 1 16-3z"/></svg></span><div><b><span class="ru">Интервью</span><span class="en">Interviews</span></b><small><span class="ru">разговоры с торговыми представителями</span><span class="en">talks with sales reps</span></small></div></div><div class="s"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><b><span class="ru">Конкуренты</span><span class="en">Competitors</span></b><small><span class="ru">сервисы оптовых закупок</span><span class="en">wholesale ordering services</span></small></div></div><div class="s"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/></svg></span><div><b><span class="ru">Тестовый запуск</span><span class="en">Test launch</span></b><small><span class="ru">обратная связь на тесте</span><span class="en">feedback from the test</span></small></div></div></div>
-        <div class="mid" aria-hidden="true"><svg id="rs-lines" preserveAspectRatio="none"></svg></div>
-        <div class="ins">
-          <span class="label row"><span class="dot"></span><span class="ru">Главный инсайт</span><span class="en">Key insight</span></span>
+      <div class="rs-tabs" id="rs-tabs">
+        <div class="tabs" role="tablist"><button type="button" role="tab" id="rt-0" aria-controls="rp-0" aria-selected="true" class="on" data-i="0"><i>01</i><span class="ru">Выезды в магазины</span><span class="en">Store visits</span></button><button type="button" role="tab" id="rt-1" aria-controls="rp-1" aria-selected="false" data-i="1"><i>02</i><span class="ru">Интервью</span><span class="en">Interviews</span></button><button type="button" role="tab" id="rt-2" aria-controls="rp-2" aria-selected="false" data-i="2"><i>03</i><span class="ru">Конкуренты</span><span class="en">Competitors</span></button><button type="button" role="tab" id="rt-3" aria-controls="rp-3" aria-selected="false" data-i="3"><i>04</i><span class="ru">Тестовый запуск</span><span class="en">Test launch</span></button></div>
+        <div class="pane"><p role="tabpanel" id="rp-0" aria-labelledby="rt-0" class="pn on"><span class="ru">Торговые представители ездили по точкам и смотрели, как магазины заказывают товар сейчас.</span><span class="en">Sales reps visited stores to see how they order stock today.</span></p><p role="tabpanel" id="rp-1" aria-labelledby="rt-1" class="pn"><span class="ru">После выездов я разговаривала с торговыми представителями о том, что они увидели.</span><span class="en">After the visits, I interviewed the sales reps about what they had seen.</span></p><p role="tabpanel" id="rp-2" aria-labelledby="rt-2" class="pn"><span class="ru">Разобрала сервисы оптовых закупок и собрала референсы по сценариям и интерфейсу.</span><span class="en">I analyzed wholesale ordering services and collected references for flows and UI.</span></p><p role="tabpanel" id="rp-3" aria-labelledby="rt-3" class="pn"><span class="ru">Торговые представители сами пользовались приложением и приносили обратную связь.</span><span class="en">Sales reps used the app themselves and brought back feedback.</span></p></div>
+        <div class="ins"><span class="bulb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#131317" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><div>
+          <span class="label row"><span class="ru">Главный инсайт</span><span class="en">Key insight</span></span>
           <h3><span class="ru">Владельцы магазинов не станут разбираться в новом приложении сами</span><span class="en">Store owners won’t figure out a new app on their own</span></h3>
           <p><span class="ru">Поэтому в продукте появилась роль торгового представителя. Он приходит в магазин, помогает зарегистрироваться, добавляет точку в базу и оформляет заказы вместе с владельцем. Приложение входит в работу магазина постепенно, пока заказывать в нём не станет привычкой.</span><span class="en">So the product gained a sales rep role. A rep visits the store, helps it sign up, adds it to the database and places orders together with the owner. The app works its way into the store’s routine gradually, until ordering there becomes a habit.</span></p>
-        </div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -1321,21 +1317,17 @@ footer .line { border-top: 1px solid var(--line); }
 (function(){var el=document.getElementById("ba-chat");if(!el)return;if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){el.classList.add("in");o.disconnect();}})},{threshold:.3}).observe(el);})();
 </script>
-<script id="rs-conv-js">
+<script id="rs-tabs-js">
 (function(){
-  var el=document.getElementById("rs-conv"); if(!el) return;
-  var svg=document.getElementById("rs-lines");
-  function draw(){var box=svg.getBoundingClientRect(); if(!box.height||!box.width) return; var w=box.width, ins=el.querySelector(".ins").getBoundingClientRect(), cy=ins.top+ins.height/2-box.top, h="";
-    svg.setAttribute("viewBox","0 0 "+w+" "+box.height);
-    el.querySelectorAll(".s").forEach(function(s){var r=s.getBoundingClientRect(), y=r.top+r.height/2-box.top; h+='<path d="M0 '+y+' C'+(w*.55)+' '+y+' '+(w*.45)+' '+cy+' '+w+' '+cy+'"/>';});
-    svg.innerHTML=h;}
-  draw(); addEventListener("resize",draw); addEventListener("load",draw); if(document.fonts) document.fonts.ready.then(draw);
-  new MutationObserver(function(){setTimeout(draw,0);}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
-  if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
-  new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){draw(); el.classList.add("in");}
-    else if(e.boundingClientRect.top>0){el.classList.remove("in");}
-  });},{threshold:.3}).observe(el);
+  var el=document.getElementById("rs-tabs"); if(!el) return;
+  var bs=[].slice.call(el.querySelectorAll(".tabs button")), ps=el.querySelectorAll(".pn"), cur=0, auto=null, touched=false;
+  function set(i){cur=i;bs.forEach(function(b,k){b.classList.toggle("on",k===i);b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;});ps.forEach(function(p,k){p.classList.toggle("on",k===i);});}
+  bs.forEach(function(b,k){b.addEventListener("click",function(){touched=true;stop();set(k);});
+    b.addEventListener("keydown",function(e){var n=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!n)return;e.preventDefault();touched=true;stop();var j=(cur+n+bs.length)%bs.length;set(j);bs[j].focus();});});
+  function stop(){clearInterval(auto);auto=null;}
+  function start(){if(touched||auto||matchMedia("(prefers-reduced-motion: reduce)").matches)return;auto=setInterval(function(){set((cur+1)%bs.length);},3200);}
+  set(0);
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else stop();});},{threshold:.4}).observe(el);}
 })();
 </script>
 </body>
