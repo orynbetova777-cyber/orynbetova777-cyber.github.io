@@ -487,6 +487,9 @@ footer .line { border-top: 1px solid var(--line); }
 .res-cal .rc-tip { position: fixed; pointer-events: none; background: #131317; color: #fff; font: 500 12.5px "JetBrains Mono", monospace; padding: 7px 10px; border-radius: 8px; opacity: 0; transition: opacity .15s; z-index: 90; white-space: nowrap; }
 @media (max-width: 860px) { .res-cal .rc-nums { grid-template-columns: 1fr 1fr; } .res-cal .rc-cal { grid-template-columns: 30px repeat(31, minmax(0, 1fr)); gap: 2px; } .res-cal .rc-cal .dn { font-size: 9px; } .res-cal .rc-cal .m { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .res-cal .rc-cal i { transform: none; opacity: 1; transition: none; } }
+
+/* screen captions without titles */
+@media (max-width: 960px) { div.txt p { font-size: 13.5px; } }
 </style>
 </head>
 <body>
@@ -851,19 +854,19 @@ footer .line { border-top: 1px solid var(--line); }
       <div class="bento swipe">
         <div class="grow s3">
           <div class="stage"><img class="device" src="img/growth-referral.webp" width="828" height="1792" loading="lazy" data-alt-ru="Реферальная программа: «Приглашайте организации»" data-alt-en="Referral program: “Invite organizations”" alt="Реферальная программа: «Приглашайте организации»"></div>
-          <div class="txt"><h3><span class="ru">Реферальная программа</span><span class="en">Referral program</span></h3><p class="ru">Магазин приглашает другие организации и видит историю приглашений.</p><p class="en">A store invites other businesses and sees its invitation history.</p></div>
+          <div class="txt"><p class="ru">Реферальная программа и история приглашений.</p><p class="en">Referral program with invite history.</p></div>
         </div>
         <div class="grow s3">
           <div class="stage"><div class="scroll-box"><div class="device scroll"><img src="img/growth-raffle.webp" width="828" height="3024" loading="lazy" data-alt-ru="Страница розыгрыша: как участвовать в акции и товары каталога" data-alt-en="Prize draw page: how to take part, plus catalog products" alt="Страница розыгрыша: как участвовать в акции и товары каталога"></div><span class="hint"><span class="ru">↕ прокрутите</span><span class="en">↕ scroll</span></span></div></div>
-          <div class="txt"><h3><span class="ru">Розыгрыш призов</span><span class="en">Prize draw</span></h3><p class="ru">Понятные шаги участия и товары, которые приближают к призу.</p><p class="en">Clear steps to take part, and the products that get a store closer to a prize.</p></div>
+          <div class="txt"><p class="ru">Розыгрыш призов с понятными шагами.</p><p class="en">Prize draw with clear steps.</p></div>
         </div>
         <div class="grow s3">
           <div class="stage"><img class="device" src="img/growth-reorder.webp" width="828" height="1792" loading="lazy" data-alt-ru="Окно «Купить снова» с товарами из прошлого заказа" data-alt-en="“Buy again” sheet with items from a past order" alt="Окно «Купить снова» с товарами из прошлого заказа"></div>
-          <div class="txt"><h3><span class="ru">Купить снова</span><span class="en">Buy again</span></h3><p class="ru">Прошлый заказ повторяется в пару нажатий прямо с главной.</p><p class="en">A past order repeats in a couple of taps right from home.</p></div>
+          <div class="txt"><p class="ru">Купить снова: прошлый заказ в пару нажатий.</p><p class="en">Buy again: repeat a past order in a couple of taps.</p></div>
         </div>
         <div class="grow s3">
           <div class="stage"><img class="device" src="img/growth-discount.webp" width="828" height="1792" loading="lazy" data-alt-ru="Корзина с прогрессом до скидки поставщика" data-alt-en="Cart showing progress toward a supplier discount" alt="Корзина с прогрессом до скидки поставщика"></div>
-          <div class="txt"><h3><span class="ru">Скидки поставщика</span><span class="en">Supplier discounts</span></h3><p class="ru">Прямо в корзине видно, сколько осталось до следующей скидки.</p><p class="en">The cart shows how much is left until the next discount tier.</p></div>
+          <div class="txt"><p class="ru">Скидки поставщика прямо в корзине.</p><p class="en">Supplier discounts right in the cart.</p></div>
         </div>
       </div>
     </div>

@@ -467,6 +467,9 @@ footer .line { border-top: 1px solid var(--line); }
 .arrow:disabled, .arrow:disabled:hover { opacity: 1; cursor: not-allowed; transform: none; color: rgb(19 19 23 / .25); background: rgb(19 19 23 / .04); border-color: rgb(19 19 23 / .06); box-shadow: none; }
 .dark .arrow:disabled, .dark .arrow:disabled:hover { color: rgb(250 247 242 / .25); background: rgb(250 247 242 / .04); border-color: rgb(250 247 242 / .1); box-shadow: none; }
 .arrows[hidden] { display: none !important; }
+
+/* screen captions without titles */
+@media (max-width: 960px) { div.txt p { font-size: 13.5px; } }
 </style>
 </head>
 <body>
@@ -677,10 +680,10 @@ footer .line { border-top: 1px solid var(--line); }
         <div><h2><span class="ru">Парковка по запросу</span><span class="en">Parking came from demand</span></h2><p class="ru">Оплату парковки мы запустили позже, когда гости начали о ней спрашивать. В навигации раздел назван «Платежи», а не «Парковка», чтобы туда без перестройки поместились будущие допуслуги.</p><p class="en">We launched parking payments later, once guests started asking for it. In the navigation the section is called Payments, not Parking, so future add-on services fit without a rebuild.</p></div>
       </div>
       <div class="bento swipe">
-        <div class="grow s3"><div class="stage"><img class="device" src="img/payments.webp" width="828" height="1792" loading="lazy" data-alt-ru="Раздел «Платежи»" data-alt-en="Payments section" alt="Раздел «Платежи»"></div><div class="txt"><h3><span class="ru">Платежи</span><span class="en">Payments</span></h3><p class="ru">Общий раздел, куда встанут будущие допуслуги.</p><p class="en">A shared section ready for future add-on services.</p></div></div>
-        <div class="grow s3"><div class="stage"><img class="device" src="img/park-list.webp" width="828" height="1792" loading="lazy" data-alt-ru="Выбор места для оплаты парковки" data-alt-en="Choosing a location to pay for parking" alt="Выбор места для оплаты парковки"></div><div class="txt"><h3><span class="ru">Выбор места</span><span class="en">Pick a location</span></h3><p class="ru">Список мест, где можно оплатить парковку.</p><p class="en">A list of places where parking can be paid.</p></div></div>
-        <div class="grow s3"><div class="stage"><img class="device" src="img/park-plate.webp" width="828" height="1792" loading="lazy" data-alt-ru="Ввод госномера автомобиля" data-alt-en="Entering the car plate number" alt="Ввод госномера автомобиля"></div><div class="txt"><h3><span class="ru">Госномер</span><span class="en">Plate number</span></h3><p class="ru">Номер вводится с крупной раскладкой и форматом казахстанских номеров.</p><p class="en">The plate is entered with a large keyboard in Kazakh plate format.</p></div></div>
-        <div class="grow s3"><div class="stage"><img class="device" src="img/park-history.webp" width="828" height="1792" loading="lazy" data-alt-ru="История оплат парковки" data-alt-en="Parking payment history" alt="История оплат парковки"></div><div class="txt"><h3><span class="ru">История</span><span class="en">History</span></h3><p class="ru">Все оплаты по месяцам с фильтрами.</p><p class="en">All payments by month, with filters.</p></div></div>
+        <div class="grow s3"><div class="stage"><img class="device" src="img/payments.webp" width="828" height="1792" loading="lazy" data-alt-ru="Раздел «Платежи»" data-alt-en="Payments section" alt="Раздел «Платежи»"></div><div class="txt"><p class="ru">Платежи: общий раздел для будущих допуслуг.</p><p class="en">Payments: one section for future add-ons.</p></div></div>
+        <div class="grow s3"><div class="stage"><img class="device" src="img/park-list.webp" width="828" height="1792" loading="lazy" data-alt-ru="Выбор места для оплаты парковки" data-alt-en="Choosing a location to pay for parking" alt="Выбор места для оплаты парковки"></div><div class="txt"><p class="ru">Выбор места, где можно оплатить парковку.</p><p class="en">Pick where to pay for parking.</p></div></div>
+        <div class="grow s3"><div class="stage"><img class="device" src="img/park-plate.webp" width="828" height="1792" loading="lazy" data-alt-ru="Ввод госномера автомобиля" data-alt-en="Entering the car plate number" alt="Ввод госномера автомобиля"></div><div class="txt"><p class="ru">Госномер: крупная раскладка и формат РК.</p><p class="en">Plate number: large keys, Kazakh format.</p></div></div>
+        <div class="grow s3"><div class="stage"><img class="device" src="img/park-history.webp" width="828" height="1792" loading="lazy" data-alt-ru="История оплат парковки" data-alt-en="Parking payment history" alt="История оплат парковки"></div><div class="txt"><p class="ru">История оплат по месяцам с фильтрами.</p><p class="en">Payment history by month, with filters.</p></div></div>
       </div>
     </div>
   </section>
