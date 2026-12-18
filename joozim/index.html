@@ -587,18 +587,12 @@ footer .line { border-top: 1px solid var(--line); }
 .compare-tags .tag.b { background: #fff; color: var(--muted); border: 1px solid rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 19 23 / .05), 0 6px 16px -8px rgb(19 19 23 / .18); }
 .compare-tags .tag.a { background: #FFF4D1; color: var(--ink); border: 1px solid rgb(255 184 0 / .45); box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 6px 16px -8px rgb(255 184 0 / .55); }
 .compare .divider { width: 6px; margin-left: -3px; background: rgb(255 255 255 / .38); -webkit-backdrop-filter: blur(6px) saturate(1.6); backdrop-filter: blur(6px) saturate(1.6); box-shadow: 0 4px 16px rgb(19 19 23 / .08); }
-.compare .knob { width: 48px; height: 48px; border: 0; color: #fff; background: rgb(115 43 245 / .14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: none; transition: background .2s ease; }
-.compare .knob .core { width: 32px; height: 32px; border-radius: 50%; background: #732BF5; display: grid; place-items: center; box-shadow: 0 3px 8px rgb(115 43 245 / .35); transition: transform .2s ease; }
+.compare .knob { width: 64px; height: 64px; border: 0; color: #fff; background: rgb(115 43 245 / .14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: none; transition: background .2s ease; }
+.compare .knob .core { width: 38px; height: 38px; border-radius: 50%; background: #732BF5; display: grid; place-items: center; box-shadow: 0 3px 8px rgb(115 43 245 / .35); transition: transform .2s ease; }
 .compare .knob .core svg { display: block; }
 .compare .knob:hover { background: rgb(115 43 245 / .2); }
 .compare .knob:hover .core { transform: scale(1.06); }
 .compare .knob:focus-visible { outline: 2px solid #732BF5; outline-offset: 3px; }
-.compare .knob.hint { animation: knob-hint 1.6s ease-in-out 3; }
-@keyframes knob-hint {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(115 43 245 / .22); }
-  60% { box-shadow: 0 0 0 12px rgb(115 43 245 / 0); }
-}
-@media (prefers-reduced-motion: reduce) { .compare .knob.hint { animation: none; } }
 </style>
 </head>
 <body>
@@ -809,7 +803,7 @@ footer .line { border-top: 1px solid var(--line); }
               </div>
             </div>
             <div class="divider"></div>
-            <div class="knob" role="slider" tabindex="0" aria-label="До / после · Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="core"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+            <div class="knob" role="slider" tabindex="0" aria-label="До / после · Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="core"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
           </div>
           <div class="compare-note">
             <p class="ru">Рейтинг: крупная оценка, фото и фильтры по звёздам</p>
@@ -826,7 +820,7 @@ footer .line { border-top: 1px solid var(--line); }
               </div>
             </div>
             <div class="divider"></div>
-            <div class="knob" role="slider" tabindex="0" aria-label="До / после · Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="core"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+            <div class="knob" role="slider" tabindex="0" aria-label="До / после · Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="core"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
           </div>
           <div class="compare-note">
             <p class="ru">Уведомления: номер заказа, статус и действие</p>
@@ -1173,14 +1167,6 @@ footer .line { border-top: 1px solid var(--line); }
       if (e.key === "End") { set(100); e.preventDefault(); }
     });
     c.querySelector(".viewport").addEventListener("click", fromEvent);
-    /* soft pulse hint the first time the slider is in view; stops on interaction */
-    function stopHint() { knob.classList.remove("hint"); }
-    knob.addEventListener("pointerdown", stopHint); knob.addEventListener("keydown", stopHint);
-    knob.addEventListener("animationend", stopHint);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { knob.classList.add("hint"); io.disconnect(); } }, { threshold: 0.6 });
-      io.observe(c);
-    }
   });
 
   /* orders chart: daily orders from the Joozim admin panel, Taldykorgan (sum = 414) */
