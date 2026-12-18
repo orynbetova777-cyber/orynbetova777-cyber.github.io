@@ -363,6 +363,9 @@ footer .line { border-top: 1px solid var(--line); }
   .member:not(.lead-card) { padding: 18px; }
   .fact-t .val { font-size: 17px; }
   .chip { font-size: 14.5px; padding: 10px 14px; }
+  .roles .chip:nth-child(5) { order: 2; }
+  .roles .chips { gap: 6px; }
+  .roles .chip { font-size: 14px; padding: 9px 12px; }
   .gallery { grid-auto-columns: 78%; }
   .lang button { padding: 8px 12px; }
 }
@@ -485,7 +488,7 @@ footer .line { border-top: 1px solid var(--line); }
 .res-cal .rc-nums b small { font-size: .36em; color: inherit; font-weight: 500; margin-left: .45em; letter-spacing: 0; }
 .res-cal .rc-nums p { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: #55555E; }
 .res-cal .rc-tip { position: fixed; pointer-events: none; background: #131317; color: #fff; font: 500 12.5px "JetBrains Mono", monospace; padding: 7px 10px; border-radius: 8px; opacity: 0; transition: opacity .15s; z-index: 90; white-space: nowrap; }
-@media (max-width: 860px) { .res-cal .rc-nums { grid-template-columns: 1fr 1fr; } .res-cal .rc-cal { grid-template-columns: 30px repeat(31, minmax(0, 1fr)); gap: 2px; } .res-cal .rc-cal .dn { font-size: 9px; } .res-cal .rc-cal .m { font-size: 11px; } }
+@media (max-width: 860px) { .res-cal .rc-nums { grid-template-columns: 1fr 1fr; } .res-cal .rc-cal { grid-template-columns: 34px repeat(16, minmax(0, 1fr)); gap: 4px; row-gap: 4px; } .res-cal .rc-cal .dn { font-size: 10px; } .res-cal .rc-cal .m { font-size: 11.5px; } .res-cal .rc-cal .m2 { font: 400 9.5px "JetBrains Mono", monospace; color: #B5B5BD; } }
 @media (prefers-reduced-motion: reduce) { .res-cal .rc-cal i { transform: none; opacity: 1; transition: none; } }
 
 /* screen captions without titles */
@@ -1155,9 +1158,11 @@ footer .line { border-top: 1px solid var(--line); }
   var holder = document.getElementById("chart"), tip = document.getElementById("tip");
   var NS = "http://www.w3.org/2000/svg";
   function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  var ALLDAYS = days, FIRSTI = 0; while (FIRSTI < ALLDAYS.length && !ALLDAYS[FIRSTI].v) FIRSTI++;
   function drawChart() {
     var old = holder.querySelector("svg"); if (old) old.remove();
     var W = Math.max(320, holder.clientWidth), H = W < 600 ? 220 : 280;
+    var days = W < 600 ? ALLDAYS.slice(FIRSTI) : ALLDAYS;
     var m = { l: 28, r: 8, t: 26, b: 28 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b, max = 40;
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Orders per day" });
@@ -1168,7 +1173,7 @@ footer .line { border-top: 1px solid var(--line); }
       var tx = el("text", { x: m.l - 8, y: y + 4, "text-anchor": "end" }); tx.textContent = t; axis.appendChild(tx);
     });
     svg.appendChild(grid);
-    var bw = iw / days.length, w = Math.max(2, bw * 0.62);
+    var bw = iw / days.length, w = W < 600 ? Math.max(3, bw * 0.96) : Math.max(2, bw * 0.62);
     var peakV = Math.max.apply(null, days.map(function (x) { return x.v; }));
     var bars = el("g", {});
     days.forEach(function (x, i) {
@@ -1261,20 +1266,26 @@ footer .line { border-top: 1px solid var(--line); }
   var M={ru:["авг","сен","окт","ноя"],en:["Aug","Sep","Oct","Nov"]}, MF={ru:["августа","сентября","октября","ноября"],en:["Aug","Sep","Oct","Nov"]};
   var cols=["#E7E3EF","#D9C8FF","#B08BFF","#8A4FFB","#5A12D6"], first=Date.UTC(2026,7,20), last=Date.UTC(2026,10,17);
   function lang(){return document.documentElement.getAttribute("data-lang")==="en"?"en":"ru";}
-  var h="<span></span>"; for(var d=1;d<=31;d++) h+='<span class="dn">'+([1,5,10,15,20,25,31].indexOf(d)>-1?d:"")+"</span>"; cal.innerHTML=h;
-  var k=0;
-  [7,8,9,10].forEach(function(mo,mi){
-    var m=document.createElement("span"); m.className="m"; m.setAttribute("data-mi",mi); m.textContent=M[lang()][mi]; cal.appendChild(m);
-    var dim=new Date(Date.UTC(2026,mo+1,0)).getUTCDate();
-    for(var dd=1;dd<=31;dd++){ var c=document.createElement("i"); c.style.transitionDelay=(k++*6)+"ms";
-      if(dd>dim){c.style.visibility="hidden";cal.appendChild(c);continue;}
-      var t=Date.UTC(2026,mo,dd);
-      if(t<first||t>last){c.className="off";cal.appendChild(c);continue;}
-      var key="2026-"+String(mo+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0"), v=data[key]||0;
-      var lv=v===0?0:v<4?1:v<8?2:v<15?3:4; c.style.background=cols[lv]; if(v===37) c.className="pk";
-      c.setAttribute("data-t",""); c.setAttribute("data-d",dd); c.setAttribute("data-mi",mi); c.setAttribute("data-v",v);
-      cal.appendChild(c); }
-  });
+  var mq=matchMedia("(max-width: 860px)"), first0=true;
+  function cell(mo,mi,dd,dim){ var c=document.createElement("i");
+    if(dd>dim){c.style.visibility="hidden";return c;}
+    var t=Date.UTC(2026,mo,dd); if(t<first||t>last){c.className="off";return c;}
+    var key="2026-"+String(mo+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0"), v=data[key]||0;
+    var lv=v===0?0:v<4?1:v<8?2:v<15?3:4; c.style.background=cols[lv]; if(v===37) c.className="pk";
+    c.setAttribute("data-t",""); c.setAttribute("data-d",dd); c.setAttribute("data-mi",mi); c.setAttribute("data-v",v); return c; }
+  function build(){
+    var mob=mq.matches, per=mob?16:31, marks=mob?[1,5,10,16]:[1,5,10,15,20,25,31];
+    cal.classList.toggle("two",mob);
+    var h="<span></span>"; for(var d=1;d<=per;d++) h+='<span class="dn">'+(marks.indexOf(d)>-1?d:"")+"</span>"; cal.innerHTML=h;
+    var k=0;
+    [7,8,9,10].forEach(function(mo,mi){
+      var m=document.createElement("span"); m.className="m"; m.setAttribute("data-mi",mi); m.textContent=M[lang()][mi]; cal.appendChild(m);
+      var dim=new Date(Date.UTC(2026,mo+1,0)).getUTCDate();
+      if(!mob){ for(var dd=1;dd<=31;dd++){var c=cell(mo,mi,dd,dim); c.style.transitionDelay=(k++*6)+"ms"; cal.appendChild(c);} }
+      else { for(var r=0;r<2;r++){ if(r===1){var sp=document.createElement("span"); sp.className="m2"; sp.textContent="17"; cal.appendChild(sp);} for(var j=1;j<=16;j++){var dd2=r*16+j; var c2=dd2>31?(function(){var x=document.createElement("i");x.style.visibility="hidden";return x;})():cell(mo,mi,dd2,dim); c2.style.transitionDelay=(k++*6)+"ms"; cal.appendChild(c2);} } }
+    });
+  }
+  build(); (mq.addEventListener?mq.addEventListener("change",build):mq.addListener(build));
   cal.addEventListener("mousemove",function(e){var c=e.target; if(!c.hasAttribute||!c.hasAttribute("data-t")){tip.style.opacity=0;return;}
     var L=lang(), d=c.getAttribute("data-d"), mi=+c.getAttribute("data-mi"), v=c.getAttribute("data-v");
     tip.textContent=(L==="en"? MF.en[mi]+" "+d+" · "+v+" orders" : d+" "+MF.ru[mi]+" · "+v+" заказ.");
