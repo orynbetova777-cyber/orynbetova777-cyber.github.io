@@ -546,6 +546,21 @@ footer .line { border-top: 1px solid var(--line); }
 .role-card .ic { width: 20px; height: 20px; flex: none; color: var(--ink-soft); }
 @media (max-width: 360px) { .compare-note p { font-size: 13px; } }
 @media (max-width: 340px) { .compare-note p { font-size: 12px; } .compare-card { padding-left: 16px; padding-right: 16px; } }
+
+/* results: KPI row in the chart's legend language */
+.kpi-row { padding: clamp(24px, 3vw, 32px) !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+.kpi-row > div { display: grid; gap: 14px; align-content: start; padding-right: 20px; min-width: 0; }
+.kpi-row > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.kpi-row .legend i.g { background: #CBCBD2; } .kpi-row .legend i.y { background: var(--yellow); }
+.kpi-row b { display: block; font: 500 clamp(32px, 3.5vw, 50px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.kpi-row b small { font-size: .42em; font-weight: 500; letter-spacing: 0; margin-left: .3em; color: inherit; }
+@media (max-width: 860px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .kpi-row > div { padding: 0 16px 0 0 !important; border-left: 0 !important; }
+  .kpi-row > div:nth-child(2) { order: -1; grid-column: 1 / -1; padding-bottom: 20px !important; border-bottom: 1px solid var(--line); }
+  .kpi-row > div:nth-child(3), .kpi-row > div:nth-child(4) { padding-left: 16px !important; border-left: 1px solid var(--line) !important; }
+}
+@media (max-width: 400px) { .kpi-row b { font-size: 32px; } .kpi-row > div:nth-child(2) b { font-size: 40px; } }
 </style>
 </head>
 <body>
@@ -929,12 +944,8 @@ footer .line { border-top: 1px solid var(--line); }
         </div>
       </div>
       <div class="bento">
-        <div class="tile s12" style="padding: clamp(24px, 3vw, 36px)">
-          <div class="metrics light">
-            <div class="metric"><b>414</b><span class="ru">заказов оформлено</span><span class="en">orders placed</span></div>
-            <div class="metric"><b>6 238 728<small>₸</small></b><span class="ru">оборот по всем заказам</span><span class="en">total order value</span></div>
-            <div class="metric"><b>310</b><span class="ru">магазинов в системе</span><span class="en">stores onboarded</span></div>
-          </div>
+        <div class="tile s12 kpi-row">
+          <div><span class="legend"><i></i><span class="ru">заказов оформлено</span><span class="en">orders placed</span></span><b>414</b></div><div><span class="legend"><i class="g"></i><span class="ru">оборот по всем заказам</span><span class="en">total order value</span></span><b>6 238 728<small>₸</small></b></div><div><span class="legend"><i class="g"></i><span class="ru">магазинов в системе</span><span class="en">stores onboarded</span></span><b>310</b></div><div><span class="legend"><i class="y"></i><span class="ru">рекорд за день, 16.11</span><span class="en">record day, Nov 16</span></span><b>37</b></div>
         </div>
 
         <div class="tile s12 chart-card">
