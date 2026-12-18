@@ -462,30 +462,28 @@ footer .line { border-top: 1px solid var(--line); }
 .dark .arrow:disabled, .dark .arrow:disabled:hover { color: rgb(250 247 242 / .25); background: rgb(250 247 242 / .04); border-color: rgb(250 247 242 / .1); box-shadow: none; }
 .arrows[hidden] { display: none !important; }
 
-/* results: push notifications on lock screen */
-.res-push { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(8px, 1.4vw, 20px) 0; }
-.res-push .rp-lock { border-radius: 28px; padding: 22px 18px 18px; background: linear-gradient(160deg, #EDE4FF 0%, #F6F1FF 45%, #FFF4D6 100%); position: relative; overflow: hidden; border: 1px solid #fff; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 19 23 / .05), 0 10px 28px -12px rgb(42 26 85 / .18); }
-.res-push .rp-lock::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgb(115 43 245 / .22), transparent 70%); top: -90px; right: -60px; }
-.res-push .rp-time { text-align: center; font: 500 13px var(--mono, "JetBrains Mono", monospace); color: #6F5BA8; margin: 0 0 4px; position: relative; }
-.res-push .rp-clock { text-align: center; font: 500 54px/1 Geologica, system-ui, sans-serif; letter-spacing: -.03em; color: #2A1A55; margin: 0 0 20px; position: relative; }
-.res-push .rp-stack { display: grid; gap: 10px; position: relative; }
-.res-push .rp-nt { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 13px 15px; border-radius: 18px; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 1px 2px rgb(19 19 23 / .05), 0 10px 24px -14px rgb(42 26 85 / .35); opacity: 0; transform: translateY(-14px) scale(.97); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
-.res-push.in .rp-nt { opacity: 1; transform: none; }
-.res-push .rp-ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; }
-.res-push .rp-app { display: block; font: 500 11.5px "JetBrains Mono", monospace; color: #9A9AA3; text-transform: uppercase; letter-spacing: .05em; }
-.res-push .rp-nt b { display: block; font: 600 15px/1.25 Onest, system-ui, sans-serif; margin-top: 2px; color: #131317; }
-.res-push .rp-nt p { font-size: 13.5px; color: #55555E; margin: 1px 0 0; line-height: 1.35; }
-.res-push time { font: 400 12px "JetBrains Mono", monospace; color: #9A9AA3; align-self: start; }
-.res-push .rp-big { font: 500 clamp(64px, 7vw, 110px)/.95 Geologica, system-ui, sans-serif; letter-spacing: -.04em; margin: 14px 0; color: #131317; }
-.res-push .rp-cap { font-size: 15px; line-height: 1.45; color: #55555E; margin: 0; }
-.res-push .rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; padding-top: 22px; border-top: 1px solid rgb(19 19 23 / .1); }
-.res-push .rp-grid b { display: block; font: 500 40px/1 Geologica, system-ui, sans-serif; letter-spacing: -.03em; color: #131317; margin-bottom: 6px; }
-.res-push .rp-grid b small { font-size: .38em; color: #6E6E78; font-weight: 500; margin-left: .14em; letter-spacing: 0; }
-@media (max-width: 860px) { .res-push { grid-template-columns: 1fr; } .res-push .rp-txt { order: -1; } }
-@media (max-width: 420px) { .res-push .rp-nt { grid-template-columns: 36px 1fr auto; padding: 11px 12px; gap: 10px; } .res-push .rp-ic { width: 36px; height: 36px; } .res-push .rp-clock { font-size: 44px; } }
-@media (prefers-reduced-motion: reduce) { .res-push .rp-nt { opacity: 1; transform: none; transition: none; } }
-.res-push .rp-txt { text-align: left; min-width: 0; }
-.res-push .rp-cap { font-family: Onest, system-ui, sans-serif; text-align: left; letter-spacing: 0; }
+/* results: orders calendar */
+.res-cal { padding: clamp(24px, 3vw, 36px) !important; }
+.res-cal .rc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.res-cal .rc-legend { display: flex; align-items: center; gap: 4px; font: 400 12.5px "JetBrains Mono", monospace; color: #6E6E78; }
+.res-cal .rc-legend i { width: 12px; height: 12px; border-radius: 3px; display: block; }
+.res-cal .rc-legend span { margin: 0 4px; }
+.res-cal .rc-cal { display: grid; grid-template-columns: 44px repeat(31, minmax(0, 1fr)); gap: clamp(3px, .45vw, 6px); align-items: center; }
+.res-cal .rc-cal .m { font: 400 12.5px "JetBrains Mono", monospace; color: #6E6E78; }
+.res-cal .rc-cal .dn { font: 400 11px "JetBrains Mono", monospace; color: #9A9AA3; text-align: center; }
+.res-cal .rc-cal i { aspect-ratio: 1; border-radius: 26%; background: #E7E3EF; transform: scale(.4); opacity: 0; transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .4s; }
+.res-cal .rc-cal i.off { background: none; box-shadow: inset 0 0 0 1px rgb(19 19 23 / .07); }
+.res-cal .rc-cal i.pk { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #FFB800; }
+.res-cal.in .rc-cal i { transform: none; opacity: 1; }
+.res-cal .rc-cal i[data-t]:hover { outline: 2px solid #131317; outline-offset: 1px; }
+.res-cal .rc-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgb(19 19 23 / .1); }
+.res-cal .rc-nums b { display: block; font: 500 clamp(40px, 4.4vw, 60px)/.95 Geologica, system-ui, sans-serif; letter-spacing: -.04em; color: #131317; }
+.res-cal .rc-nums b.pu { color: #732BF5; }
+.res-cal .rc-nums b small { font-size: .36em; color: #6E6E78; font-weight: 500; margin-left: .14em; letter-spacing: 0; }
+.res-cal .rc-nums p { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: #55555E; }
+.res-cal .rc-tip { position: fixed; pointer-events: none; background: #131317; color: #fff; font: 500 12.5px "JetBrains Mono", monospace; padding: 7px 10px; border-radius: 8px; opacity: 0; transition: opacity .15s; z-index: 90; white-space: nowrap; }
+@media (max-width: 860px) { .res-cal .rc-nums { grid-template-columns: 1fr 1fr; } .res-cal .rc-cal { grid-template-columns: 30px repeat(31, minmax(0, 1fr)); gap: 2px; } .res-cal .rc-cal .dn { font-size: 9px; } .res-cal .rc-cal .m { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .res-cal .rc-cal i { transform: none; opacity: 1; transition: none; } }
 </style>
 </head>
 <body>
@@ -538,15 +536,17 @@ footer .line { border-top: 1px solid var(--line); }
         <div class="tile s3 fact-t"><span class="label"><span class="ru">Платформы</span><span class="en">Platforms</span></span><span class="val">iOS · Android</span></div>
         <div class="tile s3 fact-t"><span class="label"><span class="ru">Запуск</span><span class="en">Launch</span></span><span class="val"><span class="ru">Талдыкорган</span><span class="en">Taldykorgan</span></span></div>
 
-        <div class="s12 res-push" id="res-push">
-          <div class="rp-lock" aria-hidden="true"><p class="rp-time"><span class="ru">вторник, 17 ноября</span><span class="en">Tuesday, November 17</span></p><p class="rp-clock">18:00</p>
-            <div class="rp-stack"><div class="rp-nt" style="transition-delay:.1s"><span class="rp-ic" style="background:#732BF5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-2 11H5z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></span><div><span class="rp-app">Joozim</span><b><span class="ru">Заказ № 414 оформлен</span><span class="en">Order #414 placed</span></b><p><span class="ru">Столько заказов за 90 дней после запуска</span><span class="en">That many orders in 90 days after launch</span></p></div><time><span class="ru">сейчас</span><span class="en">now</span></time></div><div class="rp-nt" style="transition-delay:.35s"><span class="rp-ic" style="background:#732BF5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><div><span class="rp-app">Joozim Sales</span><b><span class="ru">Оборот 6,24 млн ₸</span><span class="en">Total value 6.24M ₸</span></b><p><span class="ru">По всем заказам</span><span class="en">Across all orders</span></p></div><time><span class="ru">сейчас</span><span class="en">now</span></time></div><div class="rp-nt" style="transition-delay:.6s"><span class="rp-ic" style="background:#732BF5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M9 20v-6h6v6"/></svg></span><div><span class="rp-app">Joozim Sales</span><b><span class="ru">310 магазинов в системе</span><span class="en">310 stores onboarded</span></b><p><span class="ru">Талдыкорган</span><span class="en">Taldykorgan</span></p></div><time><span class="ru">сейчас</span><span class="en">now</span></time></div><div class="rp-nt" style="transition-delay:.85s"><span class="rp-ic" style="background:#FFB800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#131317" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></svg></span><div><span class="rp-app">Joozim</span><b><span class="ru">Новый рекорд: 37 заказов</span><span class="en">New record: 37 orders</span></b><p><span class="ru">Больше всего за один день</span><span class="en">Most in a single day</span></p></div><time><span class="ru">вчера</span><span class="en">yesterday</span></time></div></div></div>
-          <div class="rp-txt">
-            <span class="label row"><span class="dot"></span><span class="ru">Результат · Талдыкорган · 20.08–17.11.2026</span><span class="en">Results · Taldykorgan · Aug 20 – Nov 17, 2026</span></span>
-            <div class="rp-big">414</div>
-            <p class="rp-cap"><span class="ru">заказов магазины оформили через приложение вместо звонков поставщику</span><span class="en">orders stores placed in the app instead of calling the supplier</span></p>
-            <div class="rp-grid"><div><b>6,24<small><span class="ru">млн ₸</span><span class="en">M ₸</span></small></b><p class="rp-cap"><span class="ru">оборот по всем заказам</span><span class="en">total order value</span></p></div><div><b>310</b><p class="rp-cap"><span class="ru">магазинов в системе</span><span class="en">stores onboarded</span></p></div></div>
+        <div class="tile s12 res-cal" id="res-cal">
+          <div class="rc-head"><span class="label row"><span class="dot"></span><span class="ru">Заказы по дням · Талдыкорган · 20.08–17.11.2026</span><span class="en">Orders per day · Taldykorgan · Aug 20 – Nov 17, 2026</span></span>
+            <div class="rc-legend"><span class="ru">меньше</span><span class="en">fewer</span> <i style="background:#E7E3EF"></i><i style="background:#D9C8FF"></i><i style="background:#B08BFF"></i><i style="background:#8A4FFB"></i><i style="background:#5A12D6"></i> <span class="ru">больше</span><span class="en">more</span></div></div>
+          <div class="rc-cal" id="rc-cal" role="img" aria-label="Календарь заказов по дням / Daily orders calendar"></div>
+          <div class="rc-nums">
+            <div><b>414</b><p><span class="ru">заказов оформлено</span><span class="en">orders placed</span></p></div>
+            <div><b>6,24<small><span class="ru">млн ₸</span><span class="en">M ₸</span></small></b><p><span class="ru">оборот по всем заказам</span><span class="en">total order value</span></p></div>
+            <div><b>310</b><p><span class="ru">магазинов в системе</span><span class="en">stores onboarded</span></p></div>
+            <div><b class="pu">37</b><p><span class="ru">заказов в рекордный день, 16 ноября</span><span class="en">orders on the record day, Nov 16</span></p></div>
           </div>
+          <div class="rc-tip" id="rc-tip"></div>
         </div>
 
         <div class="tile s12 roles">
@@ -1213,9 +1213,36 @@ footer .line { border-top: 1px solid var(--line); }
   addEventListener("load",function(){groups.forEach(upd)});
 })();
 </script>
-<script id="res-push-js">
-(function(){var el=document.getElementById("res-push");if(!el)return;if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add("in");io.disconnect();}})},{threshold:.3});io.observe(el);})();
+<script id="res-cal-js">
+(function(){
+  var box=document.getElementById("res-cal"), cal=document.getElementById("rc-cal"), tip=document.getElementById("rc-tip"); if(!box) return;
+  var data={"2026-09-17":3,"2026-09-18":1,"2026-09-19":1,"2026-09-21":12,"2026-09-22":3,"2026-09-23":3,"2026-09-28":3,"2026-09-29":4,"2026-10-01":7,"2026-10-05":8,"2026-10-06":3,"2026-10-07":8,"2026-10-08":6,"2026-10-09":7,"2026-10-12":7,"2026-10-13":2,"2026-10-14":8,"2026-10-15":6,"2026-10-16":3,"2026-10-19":4,"2026-10-20":1,"2026-10-21":3,"2026-10-22":4,"2026-10-23":5,"2026-10-26":13,"2026-10-27":30,"2026-10-28":19,"2026-10-29":13,"2026-10-30":12,"2026-11-02":19,"2026-11-03":30,"2026-11-04":25,"2026-11-05":13,"2026-11-06":11,"2026-11-09":18,"2026-11-10":10,"2026-11-11":12,"2026-11-12":21,"2026-11-13":9,"2026-11-16":37,"2026-11-17":10};
+  var M={ru:["авг","сен","окт","ноя"],en:["Aug","Sep","Oct","Nov"]}, MF={ru:["августа","сентября","октября","ноября"],en:["Aug","Sep","Oct","Nov"]};
+  var cols=["#E7E3EF","#D9C8FF","#B08BFF","#8A4FFB","#5A12D6"], first=Date.UTC(2026,7,20), last=Date.UTC(2026,10,17);
+  function lang(){return document.documentElement.getAttribute("data-lang")==="en"?"en":"ru";}
+  var h="<span></span>"; for(var d=1;d<=31;d++) h+='<span class="dn">'+([1,5,10,15,20,25,31].indexOf(d)>-1?d:"")+"</span>"; cal.innerHTML=h;
+  var k=0;
+  [7,8,9,10].forEach(function(mo,mi){
+    var m=document.createElement("span"); m.className="m"; m.setAttribute("data-mi",mi); m.textContent=M[lang()][mi]; cal.appendChild(m);
+    var dim=new Date(Date.UTC(2026,mo+1,0)).getUTCDate();
+    for(var dd=1;dd<=31;dd++){ var c=document.createElement("i"); c.style.transitionDelay=(k++*6)+"ms";
+      if(dd>dim){c.style.visibility="hidden";cal.appendChild(c);continue;}
+      var t=Date.UTC(2026,mo,dd);
+      if(t<first||t>last){c.className="off";cal.appendChild(c);continue;}
+      var key="2026-"+String(mo+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0"), v=data[key]||0;
+      var lv=v===0?0:v<4?1:v<8?2:v<15?3:4; c.style.background=cols[lv]; if(v===37) c.className="pk";
+      c.setAttribute("data-t",""); c.setAttribute("data-d",dd); c.setAttribute("data-mi",mi); c.setAttribute("data-v",v);
+      cal.appendChild(c); }
+  });
+  cal.addEventListener("mousemove",function(e){var c=e.target; if(!c.hasAttribute||!c.hasAttribute("data-t")){tip.style.opacity=0;return;}
+    var L=lang(), d=c.getAttribute("data-d"), mi=+c.getAttribute("data-mi"), v=c.getAttribute("data-v");
+    tip.textContent=(L==="en"? MF.en[mi]+" "+d+" · "+v+" orders" : d+" "+MF.ru[mi]+" · "+v+" заказ.");
+    tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8))+"px"; tip.style.top=e.clientY-38+"px"; tip.style.opacity=1;});
+  cal.addEventListener("mouseleave",function(){tip.style.opacity=0;});
+  new MutationObserver(function(){cal.querySelectorAll(".m").forEach(function(m){m.textContent=M[lang()][+m.getAttribute("data-mi")];});}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
+  if(!("IntersectionObserver" in window)){box.classList.add("in");return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){box.classList.add("in");io.disconnect();}})},{threshold:.3}); io.observe(box);
+})();
 </script>
 </body>
 </html>
