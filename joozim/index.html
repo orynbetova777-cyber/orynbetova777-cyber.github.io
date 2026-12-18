@@ -570,7 +570,7 @@ footer .line { border-top: 1px solid var(--line); }
 /* calendar label: dot centred on first line, second line on mobile */
 .label.row.rc-lbl { align-items: flex-start; }
 .label.row.rc-lbl .dot { margin-top: calc((1.4em - 7px) / 2); flex: none; }
-@media (max-width: 600px) { .rc-lbl .l2 { display: block; } }
+@media (max-width: 600px) { .rc-lbl .l2 { display: block; } .rc-lbl .sep { display: none; } }
 /* chart on mobile: wider bars with gaps, swipe horizontally */
 @media (max-width: 600px) {
   .chart.scroll-x { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * clamp(20px, 2.6vw, 32px)); padding: 0 clamp(20px, 2.6vw, 32px); }
@@ -649,7 +649,7 @@ footer .line { border-top: 1px solid var(--line); }
         <div class="tile s3 fact-t"><span class="label"><span class="ru">Запуск</span><span class="en">Launch</span></span><span class="val"><span class="ru">Талдыкорган</span><span class="en">Taldykorgan</span></span></div>
 
         <div class="tile s12 res-cal" id="res-cal">
-          <div class="rc-head"><span class="label row rc-lbl"><span class="dot"></span><span class="ru">Заказы по дням · <span class="l2">Талдыкорган · 20.08–17.11.2026</span></span><span class="en">Orders per day · <span class="l2">Taldykorgan · Aug 20 – Nov 17, 2026</span></span></span>
+          <div class="rc-head"><span class="label row rc-lbl"><span class="dot"></span><span class="ru">Заказы по дням <span class="sep">·</span> <span class="l2">Талдыкорган · 20.08–17.11.2026</span></span><span class="en">Orders per day <span class="sep">·</span> <span class="l2">Taldykorgan · Aug 20 – Nov 17, 2026</span></span></span>
             <div class="rc-legend"><span class="ru">меньше</span><span class="en">fewer</span> <i style="background:#E7E3EF"></i><i style="background:#D9C8FF"></i><i style="background:#B08BFF"></i><i style="background:#8A4FFB"></i><i style="background:#5A12D6"></i> <span class="ru">больше</span><span class="en">more</span></div></div>
           <div class="rc-cal" id="rc-cal" role="img" aria-label="Календарь заказов по дням / Daily orders calendar"></div>
           <div class="rc-nums">
