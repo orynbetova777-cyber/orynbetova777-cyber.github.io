@@ -566,6 +566,20 @@ footer .line { border-top: 1px solid var(--line); }
 }
 @media (max-width: 400px) { .kpi-row b { font-size: 32px; } .kpi-row > div:nth-child(2) b { font-size: 40px; } }
 @media (max-width: 340px) { .kpi-row b { font-size: 28px; } .kpi-row > div:nth-child(2) b { font-size: 34px; } }
+
+/* calendar label: dot centred on first line, second line on mobile */
+.label.row.rc-lbl { align-items: flex-start; }
+.label.row.rc-lbl .dot { margin-top: calc((1.4em - 7px) / 2); flex: none; }
+@media (max-width: 600px) { .rc-lbl .l2 { display: block; } }
+/* chart on mobile: wider bars with gaps, swipe horizontally */
+@media (max-width: 600px) {
+  .chart.scroll-x { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * clamp(20px, 2.6vw, 32px)); padding: 0 clamp(20px, 2.6vw, 32px); }
+  .chart.scroll-x::-webkit-scrollbar { display: none; }
+  .chart.scroll-x svg { width: auto; max-width: none; }
+  .chart-card { position: relative; }
+  .y-fixed { position: absolute; left: 0; width: calc(clamp(20px, 2.6vw, 32px) + 30px); pointer-events: none; background: linear-gradient(90deg, #fff 72%, rgb(255 255 255 / 0)); border-radius: 22px 0 0 22px; }
+  .y-fixed span { position: absolute; right: 12px; transform: translateY(-50%); font: 400 11px var(--mono); color: var(--muted); }
+}
 </style>
 </head>
 <body>
@@ -619,7 +633,7 @@ footer .line { border-top: 1px solid var(--line); }
         <div class="tile s3 fact-t"><span class="label"><span class="ru">Запуск</span><span class="en">Launch</span></span><span class="val"><span class="ru">Талдыкорган</span><span class="en">Taldykorgan</span></span></div>
 
         <div class="tile s12 res-cal" id="res-cal">
-          <div class="rc-head"><span class="label row"><span class="dot"></span><span class="ru">Заказы по дням · Талдыкорган · 20.08–17.11.2026</span><span class="en">Orders per day · Taldykorgan · Aug 20 – Nov 17, 2026</span></span>
+          <div class="rc-head"><span class="label row rc-lbl"><span class="dot"></span><span class="ru">Заказы по дням · <span class="l2">Талдыкорган · 20.08–17.11.2026</span></span><span class="en">Orders per day · <span class="l2">Taldykorgan · Aug 20 – Nov 17, 2026</span></span></span>
             <div class="rc-legend"><span class="ru">меньше</span><span class="en">fewer</span> <i style="background:#E7E3EF"></i><i style="background:#D9C8FF"></i><i style="background:#B08BFF"></i><i style="background:#8A4FFB"></i><i style="background:#5A12D6"></i> <span class="ru">больше</span><span class="en">more</span></div></div>
           <div class="rc-cal" id="rc-cal" role="img" aria-label="Календарь заказов по дням / Daily orders calendar"></div>
           <div class="rc-nums">
@@ -638,7 +652,7 @@ footer .line { border-top: 1px solid var(--line); }
             <span class="chip"><span class="ru">Управляющий</span><span class="en">Owner</span></span>
             <span class="chip"><span class="ru">Поставщик</span><span class="en">Supplier</span></span>
             <span class="chip"><span class="ru">Курьер</span><span class="en">Courier</span></span>
-            <span class="chip"><span class="ru">Торговый представитель</span><span class="en">Sales rep</span></span>
+            <span class="chip"><span class="ru">Торговый агент</span><span class="en">Sales rep</span></span>
             <span class="chip"><span class="ru">Супервайзер</span><span class="en">Supervisor</span></span>
           </div>
         </div>
@@ -1162,8 +1176,9 @@ footer .line { border-top: 1px solid var(--line); }
   var ALLDAYS = days, FIRSTI = 0; while (FIRSTI < ALLDAYS.length && !ALLDAYS[FIRSTI].v) FIRSTI++;
   function drawChart() {
     var old = holder.querySelector("svg"); if (old) old.remove();
-    var W = Math.max(320, holder.clientWidth), H = W < 600 ? 220 : 280;
-    var days = W < 600 ? ALLDAYS.slice(FIRSTI) : ALLDAYS;
+    var mob = innerWidth <= 600, days = mob ? ALLDAYS.slice(FIRSTI) : ALLDAYS;
+    holder.classList.toggle("scroll-x", mob);
+    var W = mob ? Math.max(holder.clientWidth, days.length * 9 + 36) : Math.max(320, holder.clientWidth), H = mob ? 220 : 280;
     var m = { l: 28, r: 8, t: 26, b: 28 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b, max = 40;
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Orders per day" });
@@ -1174,7 +1189,7 @@ footer .line { border-top: 1px solid var(--line); }
       var tx = el("text", { x: m.l - 8, y: y + 4, "text-anchor": "end" }); tx.textContent = t; axis.appendChild(tx);
     });
     svg.appendChild(grid);
-    var bw = iw / days.length, w = W < 600 ? Math.max(3, bw * 0.96) : Math.max(2, bw * 0.62);
+    var bw = iw / days.length, w = mob ? Math.max(4, bw * 0.66) : Math.max(2, bw * 0.62);
     var peakV = Math.max.apply(null, days.map(function (x) { return x.v; }));
     var bars = el("g", {});
     days.forEach(function (x, i) {
@@ -1185,7 +1200,7 @@ footer .line { border-top: 1px solid var(--line); }
                 "H" + (cx + w / 2 - r) + "Q" + (cx + w / 2) + " " + y + " " + (cx + w / 2) + " " + (y + r) + "V" + (m.t + ih) + "Z";
         bars.appendChild(el("path", { d: p, "class": x.v === peakV ? "bar peak-bar" : "bar" }));
       }
-      if (i % (W < 600 ? 28 : 14) === 0) { var t = el("text", { x: cx, y: H - 8, "text-anchor": "middle" }); t.textContent = fmt(x.d, lang); axis.appendChild(t); }
+      if (i % 14 === 0) { var t = el("text", { x: cx, y: H - 8, "text-anchor": "middle" }); t.textContent = fmt(x.d, lang); axis.appendChild(t); }
       var hit = el("rect", { x: m.l + bw * i, y: m.t, width: bw, height: ih, "class": "hit" });
       hit.addEventListener("pointerenter", function () {
         tip.innerHTML = "<b>" + x.v + "</b> " + (lang === "ru" ? "заказов" : "orders") + "<small>" + fmt(x.d, lang) + "</small>";
@@ -1212,6 +1227,12 @@ footer .line { border-top: 1px solid var(--line); }
     var tw = lbl.getBBox().width, pw = tw + 22, pr = px - w / 2 - 8, pcy = py + 12;
     pill.setAttribute("x", pr - pw); pill.setAttribute("y", pcy - 12); pill.setAttribute("width", pw);
     lbl.setAttribute("x", pr - 11); lbl.setAttribute("y", pcy);
+    var oy = holder.parentNode.querySelector(".y-fixed"); if (oy) oy.remove();
+    if (mob) { svg.setAttribute("width", W); svg.setAttribute("height", H); holder.scrollLeft = holder.scrollWidth;
+      var yf = document.createElement("div"); yf.className = "y-fixed"; yf.setAttribute("aria-hidden", "true");
+      yf.style.top = holder.offsetTop + "px"; yf.style.height = H + "px";
+      [0, 10, 20, 30, 40].forEach(function (t) { var sp = document.createElement("span"); sp.textContent = t; sp.style.top = (m.t + ih - (t / max) * ih) + "px"; yf.appendChild(sp); });
+      holder.parentNode.appendChild(yf); }
   }
   window.__drawChart = drawChart;
   addEventListener("resize", drawChart);
