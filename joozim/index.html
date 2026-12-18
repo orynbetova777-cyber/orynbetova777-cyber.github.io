@@ -531,6 +531,17 @@ footer .line { border-top: 1px solid var(--line); }
 .rs-tabs .ins h3 { font: 600 clamp(22px, 2.3vw, 30px)/1.2 Geologica, system-ui, sans-serif; letter-spacing: -.015em; margin: 10px 0; color: #131317; }
 .rs-tabs .ins p { margin: 0; font-size: 16px; line-height: 1.55; color: #55555E; max-width: 46em; }
 @media (max-width: 600px) { .rs-tabs .ins { grid-template-columns: 1fr; } .rs-tabs .tabs button { padding: 10px 14px; font-size: 14px; } .rs-tabs .pn { font-size: 16px; } }
+
+/* role cards: avatar header + icon rows */
+.role-card { padding: 28px 30px; gap: 0; }
+.role-card .who { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.role-card .av { width: 44px; height: 44px; border-radius: 50%; background: var(--stage); display: grid; place-items: center; font: 600 14px var(--display); color: var(--ink-soft); flex: none; }
+.role-card .who b { display: block; font: 600 var(--t-h3)/1.2 var(--display); color: var(--ink); }
+.role-card .who .label { display: block; margin-top: 2px; }
+.role-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.role-card li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; font-size: 16px; line-height: 1.4; }
+.role-card li:nth-child(odd) { background: #F7F7F9; }
+.role-card .ic { width: 20px; height: 20px; flex: none; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -822,24 +833,13 @@ footer .line { border-top: 1px solid var(--line); }
       </div>
 
       <div class="bento swipe" style="margin-top: var(--gap)">
-        <div class="tile s6">
-          <span class="label"><span class="ru">Торговый представитель</span><span class="en">Sales rep</span></span>
-          <ul class="feat">
-            <li><span class="dot"></span><span><span class="ru">Задачи на день и итоги дня</span><span class="en">Daily tasks and a daily summary</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">Точки на карте и построение маршрута</span><span class="en">Stores on a map and route planning</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">Заявка на закуп прямо из задачи</span><span class="en">Purchase orders straight from a task</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">Результат визита или причина отказа</span><span class="en">Visit outcome or reason for refusal</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">База торговых точек, начало и конец смены</span><span class="en">Store database, shift start and end</span></span></li>
-          </ul>
+        <div class="tile s6 role-card">
+          <div class="who"><span class="av"><span class="ru">ТП</span><span class="en">SR</span></span><div><b><span class="ru">Торговый представитель</span><span class="en">Sales rep</span></b><span class="label"><span class="ru">работает в магазинах</span><span class="en">works at the stores</span></span></div></div>
+          <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><span class="ru">Задачи на день и итоги дня</span><span class="en">Daily tasks and a daily summary</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span><span class="ru">Точки на карте и построение маршрута</span><span class="en">Stores on a map and route planning</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-2 11H5z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg><span><span class="ru">Заявка на закуп прямо из задачи</span><span class="en">Purchase orders straight from a task</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><span class="ru">Результат визита или причина отказа</span><span class="en">Visit outcome or reason for refusal</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span><span class="ru">База торговых точек, начало и конец смены</span><span class="en">Store database, shift start and end</span></span></li></ul>
         </div>
-        <div class="tile s6">
-          <span class="label"><span class="ru">Супервайзер</span><span class="en">Supervisor</span></span>
-          <ul class="feat">
-            <li><span class="dot"></span><span><span class="ru">Команда и страница сотрудника</span><span class="en">Team list and employee pages</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">Задачи на визиты и заявки</span><span class="en">Assigning visits and orders</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">Сотрудники на карте</span><span class="en">Team on a map</span></span></li>
-            <li><span class="dot"></span><span><span class="ru">KPI-показатели</span><span class="en">KPI dashboard</span></span></li>
-          </ul>
+        <div class="tile s6 role-card">
+          <div class="who"><span class="av"><span class="ru">СВ</span><span class="en">SV</span></span><div><b><span class="ru">Супервайзер</span><span class="en">Supervisor</span></b><span class="label"><span class="ru">управляет командой</span><span class="en">manages the team</span></span></div></div>
+          <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg><span><span class="ru">Команда и страница сотрудника</span><span class="en">Team list and employee pages</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><span class="ru">Задачи на визиты и заявки</span><span class="en">Assigning visits and orders</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span class="ru">Сотрудники на карте</span><span class="en">Team on a map</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><span class="ru">KPI-показатели</span><span class="en">KPI dashboard</span></span></li></ul>
         </div>
       </div>
 
