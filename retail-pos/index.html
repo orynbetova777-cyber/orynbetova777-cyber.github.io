@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Кейс Retail POS · Дана Орынбетова</title>
+<meta name="description" content="Retail POS: касса и панель управления для магазинов Казахстана. Кейс UX/UI-дизайнера Даны Орынбетовой">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: the product's own language. Cool blue-grey canvas like the POS back office, Inter as in the prototype, one brand blue for accents. Screens sit in light window frames. */
+  --bg: #EEF2F8;
+  --card: #FFFFFF;
+  --stage: #E3E9F3;
+  --tint: #EAF1FF;
+  --ink: #172A4F;
+  --head: #1B3A86;
+  --ink-soft: #33466B;
+  --muted: #5F6E8A;
+  --line: #DDE4EF;
+  --blue: #2F6CF0;
+  --blue-d: #1447D6;
+  --green: #12925A;
+  --red: #D9363E;
+  --amber: #C77700;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --t-hero: clamp(44px, 6.2vw, 92px);
+  --t-num: clamp(48px, 6.4vw, 92px);
+  --t-h2: clamp(32px, 4.6vw, 60px);
+  --t-h3: clamp(19px, 1.6vw, 23px);
+  --t-lead: clamp(18px, 1.6vw, 21px);
+  --t-body: 16.5px;
+
+  --wrap: 1240px;
+  --gutter: clamp(16px, 3.5vw, 40px);
+  --r-lg: 28px;
+  --r-md: 20px;
+  --gap: 12px;
+  --cu: #2F6CF0;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--font); font-weight: 700; letter-spacing: -.035em; }
+h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -.02em; font-weight: 650; }
+p { margin: 0; }
+html[data-lang="ru"] .en, html[data-lang="en"] .ru { display: none !important; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.label { font: 500 12.5px/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+.label.row { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); display: inline-block; flex: none; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: rgb(238 242 248 / .86); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid rgb(19 26 36 / .06); }
+.top-in { max-width: var(--wrap); margin: 0 auto; padding: 12px var(--gutter); display: flex; align-items: center; gap: 20px; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav button { border: 0; background: none; padding: 8px 12px; border-radius: 10px; font-size: 14.5px; color: var(--muted); cursor: pointer; }
+.nav button:hover { color: var(--ink); background: rgb(19 26 36 / .05); }
+.lang { display: inline-flex; padding: 4px; border-radius: 999px; background: linear-gradient(180deg,#fff 0%,#f1f4f9 100%); border: 1px solid rgb(19 26 36 / .12); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(19 26 36 / .06), 0 1px 2px rgb(19 26 36 / .08), 0 8px 20px -8px rgb(19 26 36 / .24); }
+.lang button { border: 0; background: none; padding: 7px 13px; border-radius: 999px; font: 500 13px var(--mono); color: var(--muted); cursor: pointer; transition: color .25s, background .25s; }
+.lang button[aria-pressed="true"] { color: #fff; background: linear-gradient(180deg, #4F8DFF 0%, #2F6CF0 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -2px 0 rgb(0 0 0 / .15), 0 2px 6px -1px rgb(47 108 240 / .5); }
+@media (max-width: 960px) { .nav { display: none; } .lang { margin-left: auto; } }
+.top .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: rgb(19 26 36 / .06); pointer-events: none; }
+.top .progress::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%); background: var(--cu); border-radius: 0 4px 4px 0; box-shadow: 0 0 10px rgb(47 108 240 / .5); }
+.home-card { display: inline-flex; align-items: center; gap: 12px; flex: none; text-decoration: none; color: var(--ink); }
+.home-card svg { flex: none; display: block; width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 1px 2px rgb(19 19 23 / .15), 0 6px 14px -6px rgb(19 19 23 / .4); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.home-card .hc-t { display: grid; gap: 3px; }
+.home-card b { display: block; font: 600 15px/1.15 var(--font); letter-spacing: -.01em; white-space: nowrap; transition: color .3s, transform .4s cubic-bezier(.16,1,.3,1); }
+.home-card small { display: block; font: 400 12.5px/1.2 var(--font); color: var(--muted); white-space: nowrap; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.home-card:hover svg { transform: translateY(-2px) rotate(-6deg); }
+.home-card:hover b { color: var(--cu); transform: translateX(2px); }
+.home-card:hover small { transform: translateX(2px); }
+@media (max-width: 600px) { .home-card svg { width: 34px; height: 34px; } .home-card b { font-size: 14px; } .home-card small { font-size: 12px; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 22px 36px; border-radius: 999px; font: 600 18px/1 var(--font); text-decoration: none; border: 1px solid transparent; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn.solid { color: #fff; background: linear-gradient(180deg, #4F8DFF 0%, #2F6CF0 55%, #1F55D8 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 -2px 0 rgb(0 0 0 / .18), 0 12px 26px -12px rgb(47 108 240 / .8); }
+.btn.ghost { color: var(--ink); background: linear-gradient(180deg,#fff 0%,#f1f4f9 100%); border-color: rgb(19 26 36 / .12); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(19 26 36 / .06), 0 1px 2px rgb(19 26 36 / .08), 0 10px 22px -10px rgb(19 26 36 / .3); }
+.btn small { font: 400 14px var(--mono); opacity: .8; }
+@media (max-width: 600px) { .btn { min-height: 58px; padding: 18px 26px; font-size: 16.5px; } }
+
+/* plaques */
+.tile { background: var(--card); border-radius: var(--r-lg); padding: clamp(22px, 2.6vw, 32px); border: 1px solid rgb(255 255 255 / .9); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 26 36 / .05), 0 10px 28px -12px rgb(19 26 36 / .16); min-width: 0; }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+@media (max-width: 960px) { .s3 { grid-column: span 6; } .s4, .s5, .s7, .s8 { grid-column: span 12; } }
+@media (max-width: 760px) { .s3, .s6 { grid-column: span 12; } }
+
+/* hero */
+.hero { padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); }
+.crumbs { display: flex; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+.crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--blue); }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font: 500 13px var(--mono); color: var(--ink-soft); }
+.hero h1 { font-size: var(--t-hero); line-height: 1; letter-spacing: -.045em; margin: 22px 0 0; white-space: nowrap; font-weight: 750; }
+.hero h1 .mark { display: inline-block; width: .73em; height: .73em; margin-right: .2em; vertical-align: baseline; transform: translateY(.02em); }
+.hero-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 24px; align-items: end; }
+.hero-top > :first-child { grid-column: 1 / span 6; }
+.hero-top > :last-child { grid-column: 7 / span 6; }
+.lead { font-size: var(--t-lead); line-height: 1.55; color: var(--ink-soft); max-width: 34em; }
+.demo-note { display: inline-flex; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 10px 14px; border-radius: 14px; background: var(--tint); color: var(--blue-d); font-size: 14.5px; line-height: 1.4; }
+.demo-note svg { flex: none; margin-top: calc((1.4em - 18px) / 2); }
+@media (max-width: 900px) { .hero-top > :first-child, .hero-top > :last-child { grid-column: 1 / -1; } }
+
+/* screens in window frames */
+.win { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid rgb(19 26 36 / .08); box-shadow: 0 1px 2px rgb(19 26 36 / .06), 0 24px 50px -26px rgb(19 26 36 / .35); }
+.win .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #F5F7FB; border-bottom: 1px solid var(--line); }
+.win .bar i { width: 9px; height: 9px; border-radius: 50%; background: #D3DAE6; }
+.win .bar span { margin-left: 10px; font: 400 11.5px var(--mono); color: #8A96A8; }
+.win img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.win img.full { aspect-ratio: auto; }
+.hero-stage { position: relative; margin-top: clamp(32px, 4vw, 56px); padding: clamp(18px, 3vw, 40px); border-radius: 32px; background: linear-gradient(160deg, #DCE7FB 0%, #E9EEF7 60%, #EEF2F8 100%); }
+.hero-stage .w1 { width: 78%; }
+.hero-stage .w2 { position: absolute; right: clamp(18px, 3vw, 40px); bottom: clamp(18px, 3vw, 40px); width: 48%; }
+.hero-stage .tag { position: absolute; font: 500 12.5px var(--mono); padding: 7px 12px; border-radius: 999px; background: #fff; color: var(--ink-soft); box-shadow: 0 6px 16px -8px rgb(19 26 36 / .3); }
+.hero-stage .tag b { color: var(--blue); font-weight: 500; }
+@media (max-width: 760px) { .hero-stage .w1 { width: 100%; } .hero-stage .w2 { position: relative; right: auto; bottom: auto; width: 82%; margin: -18% 0 0 auto; } .hero-stage .tag { display: none; } }
+
+.facts { margin-top: var(--gap); }
+.fact-t { display: grid; gap: 8px; align-content: start; }
+.fact-t .val { font: 600 clamp(18px, 1.6vw, 22px)/1.25 var(--font); letter-spacing: -.02em; }
+
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nums > div { padding: 4px 22px; min-width: 0; }
+.nums > div:first-child { padding-left: 0; }
+.nums > div + div { border-left: 1px solid var(--line); }
+.nums b { display: block; font: 700 var(--t-num)/.95 var(--font); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.nums b.bl { background: linear-gradient(120deg, #2F6CF0, #12B5A0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nums p { margin-top: 12px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 860px) { .nums { grid-template-columns: 1fr 1fr; row-gap: 26px; } .nums > div { padding: 0 16px 0 0 !important; border: 0 !important; } .nums > div:nth-child(even) { padding-left: 16px !important; border-left: 1px solid var(--line) !important; } }
+
+/* sections */
+.block { padding: clamp(56px, 7vw, 104px) 0; }
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 14px; align-items: start; margin-bottom: clamp(28px, 4vw, 48px); }
+.head > .label { grid-column: 1 / span 6; display: flex; align-items: center; gap: 10px; height: calc(var(--t-h2) * 1.02); font-size: 11.5px; letter-spacing: .08em; }
+.head > :last-child { grid-column: 7 / span 6; }
+.head h2 { font-size: var(--t-h2); line-height: 1.02; }
+.head p { margin-top: 18px; font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 860px) { .head > .label, .head > :last-child { grid-column: 1 / -1; } .head > .label { height: auto; } }
+
+/* context: pains -> solutions */
+.pains { display: grid; gap: 8px; }
+.pain { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 10px; }
+.pain > div { border-radius: 18px; padding: 18px 22px; font-size: 17px; line-height: 1.4; min-height: 100%; display: flex; align-items: center; gap: 14px; }
+.pain .was { background: #E4E8EF; color: #4A5462; }
+.pain .now { background: #fff; color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 26 36 / .05), 0 10px 24px -14px rgb(19 26 36 / .2); }
+.pain .now svg { color: var(--blue); flex: none; }
+.pain .was svg { color: #8D97A6; flex: none; }
+.pain .arr { display: grid; place-items: center; color: var(--blue); }
+.pains-hd { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); gap: 10px; margin-bottom: 4px; }
+.pains-hd span:last-child { grid-column: 3; }
+@media (max-width: 700px) { .pain, .pains-hd { grid-template-columns: 1fr; } .pain .arr { transform: rotate(90deg); height: 20px; } .pains-hd span:last-child { display: none; } .pain { gap: 4px; margin-bottom: 10px; } }
+
+/* principle + flow */
+.principle { background: linear-gradient(135deg, #2F6CF0 0%, #1447D6 100%); color: #fff; border: 0; box-shadow: 0 20px 40px -22px rgb(20 71 214 / .8); }
+.principle .label { color: rgb(255 255 255 / .75); }
+.principle h3 { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; margin: 14px 0 28px; max-width: 20em; letter-spacing: -.03em; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.flow .st { padding: 12px 16px; border-radius: 14px; background: rgb(255 255 255 / .14); font-size: 15.5px; font-weight: 500; border: 1px solid rgb(255 255 255 / .22); }
+.flow .st:last-child { background: #fff; color: var(--blue-d); }
+.flow svg { opacity: .7; flex: none; }
+@media (max-width: 600px) { .flow svg { display: none; } .flow .st { font-size: 14.5px; padding: 10px 13px; } }
+.part h3 { margin: 16px 0 6px; }
+.part p { color: var(--muted); }
+.part .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--tint); color: var(--blue); display: grid; place-items: center; }
+.part .who { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.chip { display: inline-flex; padding: 7px 12px; border-radius: 999px; background: #F2F5FA; border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-soft); }
+
+/* day steps */
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.steps .tile { padding: 22px; display: grid; gap: 10px; align-content: start; }
+.steps .n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tint); color: var(--blue); font: 600 14px var(--mono); }
+.steps h3 { font-size: 18px; }
+.steps p { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(6, minmax(0,1fr)); } .steps .tile { grid-column: span 2; } .steps .tile:nth-child(n+4) { grid-column: span 3; } }
+@media (max-width: 640px) { .steps .tile, .steps .tile:nth-child(n+4) { grid-column: span 6; } }
+
+/* gallery */
+.gallery-wrap { margin-top: clamp(28px, 4vw, 48px); }
+.gallery-bar { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+.gallery-bar .gt { display: grid; gap: 6px; }
+.arrows { display: flex; gap: 8px; }
+.arrow { width: 52px; height: 52px; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; cursor: pointer; color: var(--ink); background: linear-gradient(180deg,#fff 0%,#f1f4f9 100%); border: 1px solid rgb(19 26 36 / .12); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(19 26 36 / .06), 0 1px 2px rgb(19 26 36 / .08), 0 8px 20px -8px rgb(19 26 36 / .24); transition: transform .2s; }
+.arrow:hover:not(:disabled) { transform: translateY(-2px); }
+.arrow:active:not(:disabled) { transform: translateY(1px); }
+.arrow:disabled { cursor: not-allowed; color: rgb(19 26 36 / .25); background: rgb(19 26 36 / .04); border-color: rgb(19 26 36 / .06); box-shadow: none; }
+.arrows[hidden] { display: none !important; }
+@media (max-width: 600px) { .arrow { width: 46px; height: 46px; } }
+.gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 30px; margin: 0 -2px; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery .shot { flex: 0 0 min(78%, 760px); scroll-snap-align: start; margin: 0; }
+.shot figcaption { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); max-width: 36em; }
+@media (max-width: 760px) { .gallery .shot { flex-basis: 88%; } .shot figcaption { font-size: 14px; } }
+
+/* decisions */
+.dec { display: grid; gap: 12px; align-content: start; }
+.dec .ic { width: 44px; height: 44px; border-radius: 13px; background: var(--tint); color: var(--blue); display: grid; place-items: center; }
+.dec p { color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+
+/* admin */
+.big-shot { padding: clamp(12px, 2vw, 22px); background: linear-gradient(160deg, #DCE7FB, #E9EEF7); border-radius: 30px; }
+.sig { display: grid; gap: 10px; align-content: start; }
+.sig .row { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; }
+.sig .row b { display: block; font-size: 16px; font-weight: 600; }
+.sig .row small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.sig .row .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: #fff; }
+.sig .r1 { background: #FDECEC; } .sig .r1 .ic { color: var(--red); }
+.sig .r2 { background: #FFF3DC; } .sig .r2 .ic { color: var(--amber); }
+.sig .r3 { background: var(--tint); } .sig .r3 .ic { color: var(--blue); }
+.sig .note { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.mini b { display: block; font: 700 clamp(40px, 4.4vw, 60px)/1 var(--font); letter-spacing: -.05em; background: linear-gradient(120deg, #2F6CF0, #12B5A0); -webkit-background-clip: text; background-clip: text; color: transparent; justify-self: start; }
+.mini h3 { margin-top: 14px; }
+.mini p { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.mini .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+
+/* roles table */
+.roles-t { overflow-x: auto; scrollbar-width: none; }
+.roles-t::-webkit-scrollbar { display: none; }
+.roles-t table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; }
+.roles-t th, .roles-t td { padding: 16px 14px; text-align: center; font-size: 15.5px; border-bottom: 1px solid var(--line); }
+.roles-t th { font: 500 12.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+.roles-t th:first-child, .roles-t td:first-child { text-align: left; padding-left: 0; }
+.roles-t td:first-child { font-weight: 600; }
+.roles-t tr:last-child td { border-bottom: 0; }
+.yes { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--blue); }
+.no { display: inline-block; width: 14px; height: 2px; border-radius: 2px; background: #C9D1DD; vertical-align: middle; }
+.rule { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; background: var(--tint); border: 0; box-shadow: none; }
+.rule .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--blue); color: #fff; display: grid; place-items: center; }
+.rule h3 { margin: 6px 0 8px; }
+.rule p { color: var(--ink-soft); }
+
+/* prototype + roadmap */
+.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.road .tile { display: grid; gap: 10px; align-content: start; }
+.road .st { font: 500 12.5px var(--mono); padding: 6px 11px; border-radius: 999px; justify-self: start; background: #F2F5FA; color: var(--muted); }
+.road .done .st { background: #E3F5EC; color: var(--green); }
+.road p { color: var(--muted); font-size: 15.5px; }
+@media (max-width: 860px) { .road { grid-template-columns: 1fr; } }
+.market { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.market > div + div { border-left: 1px solid var(--line); padding-left: 28px; }
+.market b { display: block; font: 700 var(--t-num)/1 var(--font); letter-spacing: -.05em; }
+.market b small { font-size: .38em; letter-spacing: 0; margin-left: .25em; font-weight: 600; }
+.market p { margin-top: 10px; color: var(--muted); }
+.src { margin-top: 14px; font: 400 12.5px var(--mono); color: #8A96A8; }
+@media (max-width: 700px) { .market { grid-template-columns: 1fr; row-gap: 24px; } .market > div + div { border-left: 0; padding-left: 0; padding-top: 24px; border-top: 1px solid var(--line); } }
+
+/* team */
+.member h3 { margin-top: 12px; }
+.member .role { font: 500 12.5px var(--mono); color: var(--muted); text-transform: uppercase; }
+.list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.list li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.45; }
+.list .dot { transform: translateY(-2px); }
+.lead-card { background: linear-gradient(160deg, #fff 0%, #F3F7FF 100%); }
+
+/* contact + footer */
+.contact { padding: clamp(64px, 8vw, 120px) 0; background: #fff; border-radius: 40px 40px 0 0; }
+.contact h2 { font-size: var(--t-h2); line-height: 1.05; margin: 18px 0 34px; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 10px; }
+footer { background: #fff; border-top: 1px solid var(--line); }
+footer .line { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 28px; font-size: 14px; color: var(--muted); }
+
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.stats .tile { display: grid; gap: 10px; align-content: space-between; min-height: 200px; }
+.stats b { display: block; font: 700 clamp(44px, 4.8vw, 68px)/1 var(--font); letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stats b small { font-size: .4em; letter-spacing: -.01em; font-weight: 600; margin-left: .2em; }
+.stats p { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.stats .hl { grid-column: span 2; grid-row: span 2; background: linear-gradient(150deg, #4F8DFF 0%, #2F6CF0 45%, #1447D6 100%); border: 0; box-shadow: 0 20px 40px -22px rgb(20 71 214 / .8); }
+.stats .hl b { color: #fff; font-size: clamp(88px, 11vw, 168px); line-height: .9; }
+.stats .hl p { color: rgb(255 255 255 / .82); font-size: 17px; max-width: 22em; }
+.stats .hl .label { color: rgb(255 255 255 / .75); }
+.stats .tile:not(.hl) b.bl { background: linear-gradient(120deg, #2F6CF0, #12B5A0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 960px) { .stats { grid-template-columns: 1fr 1fr; } .stats .hl { grid-row: auto; } }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .stats .hl { grid-column: auto; } .stats .tile { min-height: 0; } .stats .tile:not(.hl) { grid-template-columns: 88px 1fr; align-items: center; gap: 16px; padding: 20px 22px; } .stats .tile:not(.hl) b { font-size: 40px; } }
+
+/* demo video */
+.demo-v video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #EEF2F8; }
+.chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chapters button { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 999px; border: 1px solid rgb(19 26 36 / .1); background: linear-gradient(180deg, #fff, #f4f6fa); font: 500 14.5px var(--font); color: var(--ink); cursor: pointer; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(19 26 36 / .06); transition: transform .2s, background .2s, color .2s; }
+.chapters button:hover { transform: translateY(-1px); }
+.chapters button i { font: 500 12px var(--mono); font-style: normal; color: var(--blue); }
+.chapters button.on { background: linear-gradient(180deg, #4F8DFF, #2F6CF0); color: #fff; border-color: #2F6CF0; }
+.chapters button.on i { color: rgb(255 255 255 / .8); }
+@media (max-width: 600px) { .chapters button { padding: 9px 13px; font-size: 13.5px; } }
+
+/* custom player */
+.player { position: relative; background: #EEF2F8; }
+.player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.player .ic-pause { display: none; }
+.player.playing .ic-play { display: none; }
+.player.playing .ic-pause { display: block; }
+.p-center { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgb(47 108 240 / .16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: opacity .3s ease, transform .3s cubic-bezier(.16,1,.3,1); }
+.p-center::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: linear-gradient(180deg, #4F8DFF, #2F6CF0); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 8px 22px -6px rgb(47 108 240 / .7); }
+.p-center svg { position: relative; width: 26px; height: 26px; }
+.p-center .ic-play { transform: none; }
+.p-center:hover { transform: scale(1.05); }
+.player.playing .p-center { opacity: 0; pointer-events: none; }
+.player.playing:hover .p-center, .player.playing.touched .p-center { opacity: 1; pointer-events: auto; }
+.p-bar { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 16px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 1px 2px rgb(19 26 36 / .06), 0 12px 28px -12px rgb(19 26 36 / .3); transition: opacity .3s ease, transform .3s ease; }
+.player.playing:not(:hover):not(.touched) .p-bar { opacity: 0; transform: translateY(6px); }
+.p-btn { width: 38px; height: 38px; flex: none; border: 0; padding: 0; border-radius: 11px; display: grid; place-items: center; cursor: pointer; color: var(--ink); background: linear-gradient(180deg, #fff, #f1f4f9); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(19 26 36 / .06), 0 1px 2px rgb(19 26 36 / .1); }
+.p-btn svg { width: 18px; height: 18px; }
+.p-toggle { color: #fff; background: linear-gradient(180deg, #4F8DFF, #2F6CF0); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 4px 10px -4px rgb(47 108 240 / .7); }
+.p-time { flex: none; font: 500 12.5px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.p-time b { color: var(--ink); font-weight: 500; }
+.p-track { position: relative; flex: 1; height: 22px; cursor: pointer; }
+.p-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 6px; background: rgb(19 26 36 / .1); }
+.p-fill { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; width: 0; border-radius: 6px; background: linear-gradient(90deg, #4F8DFF, #2F6CF0); }
+.p-fill::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #2F6CF0, 0 2px 6px rgb(47 108 240 / .5); }
+.p-ticks i { position: absolute; top: 50%; width: 2px; height: 10px; margin: -5px 0 0 -1px; border-radius: 2px; background: rgb(255 255 255 / .95); box-shadow: 0 0 0 1px rgb(19 26 36 / .12); }
+@media (max-width: 600px) { .p-center { width: 64px; height: 64px; margin: -32px 0 0 -32px; } .p-center::before { inset: 10px; } .p-center svg { width: 20px; height: 20px; } .p-bar { left: 8px; right: 8px; bottom: 8px; gap: 8px; padding: 5px 9px 5px 5px; border-radius: 12px; } .p-btn { width: 30px; height: 30px; border-radius: 9px; } .p-btn svg { width: 15px; height: 15px; } .p-time { display: none; } }
+.player:fullscreen { display: flex; align-items: center; background: #131A24; }
+
+/* accents: dot grid, glows, receipt, colored icon tints */
+.hero-stage { background:
+  radial-gradient(60% 70% at 12% 10%, rgb(79 141 255 / .28), transparent 70%),
+  radial-gradient(50% 60% at 95% 100%, rgb(18 200 170 / .18), transparent 70%),
+  radial-gradient(circle at 1px 1px, rgb(47 108 240 / .16) 1px, transparent 1.6px) 0 0 / 22px 22px,
+  linear-gradient(160deg, #DCE7FB 0%, #E9EEF7 60%, #EEF2F8 100%); overflow: visible; }
+.rcpt { position: absolute; left: clamp(8px, 1.4vw, 20px); bottom: clamp(14px, 2vw, 28px); width: 228px; padding: 16px 16px 26px; background: #fff; font: 400 11.5px/1.5 var(--mono); color: var(--ink-soft); transform: rotate(-4deg); box-shadow: 0 2px 4px rgb(19 26 36 / .06), 0 24px 44px -18px rgb(19 26 36 / .45); border-radius: 10px 10px 0 0; z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) bottom / 12px 8px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) bottom / 12px 8px repeat-x; }
+.rcpt .r-h { display: flex; justify-content: space-between; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px dashed #C9D1DD; }
+.rcpt .r-h b { color: var(--ink); font-weight: 500; }
+.rcpt .r-l, .rcpt .r-t { display: flex; justify-content: space-between; gap: 10px; }
+.rcpt .r-t { margin: 6px 0; padding: 6px 0; border-top: 1px dashed #C9D1DD; border-bottom: 1px dashed #C9D1DD; font-size: 13px; color: var(--ink); }
+.rcpt .r-t b { font-weight: 500; }
+.rcpt .r-l.g { color: var(--green); font-weight: 500; }
+.rcpt .r-bc { display: block; width: 100%; height: 22px; margin-top: 10px; opacity: .85; }
+.alert-chip { position: absolute; left: 31%; top: clamp(-18px, -1.2vw, -10px); display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 16px; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid #fff; box-shadow: 0 18px 36px -16px rgb(217 54 62 / .45), 0 2px 4px rgb(19 26 36 / .06); z-index: 2; }
+.alert-chip .ai { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #FDECEC; color: var(--red); flex: none; }
+.alert-chip small { display: block; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--red); }
+.alert-chip b { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 960px) { .rcpt { display: none; } }
+@media (max-width: 760px) { .alert-chip { position: relative; left: auto; top: auto; margin: 14px 0 0; display: inline-flex; } }
+.head > .label .num { display: inline-grid; place-items: center; min-width: 30px; height: 24px; padding: 0 8px; border-radius: 8px; background: #fff; color: var(--blue); font-weight: 500; box-shadow: 0 1px 2px rgb(19 26 36 / .08), 0 4px 10px -6px rgb(47 108 240 / .5); }
+.head > .label .dot { display: none; }
+.tint-b { background: #EAF1FF !important; color: #2F6CF0 !important; }
+.tint-g { background: #E3F5EC !important; color: #12925A !important; }
+.tint-a { background: #FFF3DC !important; color: #C77700 !important; }
+.tint-v { background: #EFE9FF !important; color: #6A45E0 !important; }
+.tint-t { background: #DFF6F2 !important; color: #0E8C7A !important; }
+#pos, #admin { position: relative; }
+#pos::before, #admin::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 1px 1px, rgb(47 108 240 / .1) 1px, transparent 1.6px) 0 0 / 24px 24px;
+  -webkit-mask: radial-gradient(70% 60% at 50% 40%, #000, transparent 80%); mask: radial-gradient(70% 60% at 50% 40%, #000, transparent 80%); }
+main { position: relative; z-index: 0; }
+.stats .hl { background: radial-gradient(80% 90% at 100% 0%, rgb(18 200 170 / .45), transparent 60%), linear-gradient(150deg, #4F8DFF 0%, #2F6CF0 45%, #1447D6 100%); }
+.principle { background: radial-gradient(70% 120% at 100% 100%, rgb(18 200 170 / .35), transparent 60%), linear-gradient(135deg, #2F6CF0 0%, #1447D6 100%); }
+
+/* visible accents v2 */
+.grad { background: linear-gradient(120deg, #2F6CF0 0%, #12B5A0 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+/* galleries float on a tinted stage */
+.gallery-wrap .gallery { padding: clamp(18px, 2.4vw, 30px); margin: 0; border-radius: 30px; gap: 20px;
+  background: radial-gradient(55% 80% at 0% 0%, rgb(79 141 255 / .22), transparent 70%), radial-gradient(45% 70% at 100% 100%, rgb(18 200 170 / .16), transparent 70%), radial-gradient(circle at 1px 1px, rgb(47 108 240 / .14) 1px, transparent 1.6px) 0 0 / 22px 22px, #E4EBF6; }
+.gallery .shot figcaption { color: var(--ink-soft); }
+/* day steps: connected flow with tinted numbers */
+.steps { position: relative; }
+.steps::before { content: ""; position: absolute; left: 40px; right: 40px; top: 39px; border-top: 2px dashed rgb(47 108 240 / .35); z-index: 0; }
+.steps .tile { position: relative; z-index: 1; }
+.steps .tile:nth-child(1) .n { background: #EAF1FF; color: #2F6CF0; }
+.steps .tile:nth-child(2) .n { background: #DFF6F2; color: #0E8C7A; }
+.steps .tile:nth-child(3) .n { background: #EFE9FF; color: #6A45E0; }
+.steps .tile:nth-child(4) .n { background: #FFF3DC; color: #C77700; }
+.steps .tile:nth-child(5) .n { background: #E3F5EC; color: #12925A; }
+@media (max-width: 1000px) { .steps::before { display: none; } }
+/* context: "now" column in green ticks */
+.pain .now svg { width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: #E3F5EC; color: var(--green); }
+.pain .now { border-left: 3px solid var(--green); }
+.pain .was span { text-decoration: line-through; text-decoration-color: rgb(90 102 117 / .35); }
+/* roles: colored avatars */
+.roles-t td:first-child span.av { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; margin-right: 12px; font: 600 12.5px var(--font); vertical-align: middle; }
+
+/* v3: calm hero, airy context, gradient numbers, filled highlight tile */
+.hero-stage { background: radial-gradient(60% 80% at 50% 0%, rgb(79 141 255 / .22), transparent 70%), linear-gradient(180deg, #E1E9F8 0%, #EEF2F8 100%) !important; padding: clamp(20px, 4vw, 56px) clamp(16px, 6vw, 96px) !important; overflow: hidden; }
+.hero-stage .w1 { width: 100% !important; border-radius: 18px; box-shadow: 0 1px 2px rgb(23 42 79 / .06), 0 30px 60px -30px rgb(23 42 79 / .45); }
+.nums b, .stats .tile:not(.hl) b, .market b, .mini b { background: linear-gradient(120deg, #2F6CF0 0%, #12B5A0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nums b, .market b { justify-self: start; display: inline-block !important; }
+.market b small, .stats b small { -webkit-text-fill-color: currentColor; }
+/* context: two aligned columns on the 12-col grid, hairlines, no boxes */
+.ctx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.ctx .hd { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.ctx .hd.a { grid-column: 1 / span 6; } .ctx .hd.b { grid-column: 7 / span 6; }
+.ctx .c { display: flex; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.4; }
+.ctx .c.a { grid-column: 1 / span 6; color: var(--muted); padding-right: 24px; }
+.ctx .c.b { grid-column: 7 / span 6; color: var(--ink); font-weight: 500; }
+.ctx .c .i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.ctx .c.a .i { background: rgb(23 42 79 / .06); color: #98A3B8; }
+.ctx .c.b .i { background: #E3F5EC; color: var(--green); }
+.ctx .c .n { font: 500 12.5px var(--mono); color: #A3ADBF; width: 22px; flex: none; }
+@media (max-width: 760px) { .ctx .hd.b { display: none; } .ctx .hd.a { grid-column: 1 / -1; } .ctx .c.a, .ctx .c.b { grid-column: 1 / -1; } .ctx .c.a { border-bottom: 0; padding: 18px 0 6px; } .ctx .c.b { padding: 6px 0 18px; } .ctx .c { font-size: 16.5px; } }
+/* highlight tile: faint window mosaic so it doesn't look empty */
+.stats .hl { position: relative; overflow: hidden; }
+.stats .hl > * { position: relative; z-index: 1; }
+.stats .hl::after { content: ""; position: absolute; right: -40px; top: -30px; width: 62%; height: 78%; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(rgb(255 255 255 / .16), rgb(255 255 255 / .16)) 0 0 / 46% 30% no-repeat,
+    linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) 54% 0 / 46% 30% no-repeat,
+    linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) 0 46% / 46% 30% no-repeat,
+    linear-gradient(rgb(255 255 255 / .2), rgb(255 255 255 / .2)) 54% 46% / 46% 30% no-repeat,
+    linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / .07)) 0 92% / 46% 30% no-repeat,
+    linear-gradient(rgb(255 255 255 / .12), rgb(255 255 255 / .12)) 54% 92% / 46% 30% no-repeat;
+  border-radius: 18px; transform: rotate(-8deg);
+  -webkit-mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%); mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%); }
+
+/* mosaic decor on colored backgrounds (same trick as the 35+ tile) */
+.principle, .hero-stage, .big-shot, .gallery-wrap .gallery, .rule { position: relative; overflow: hidden; isolation: isolate; }
+.principle::after, .hero-stage::before, .big-shot::before, .gallery-wrap .gallery::before, .rule::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 18px;
+  --m1: rgb(255 255 255 / .16); --m2: rgb(255 255 255 / .1); --m3: rgb(255 255 255 / .2); --m4: rgb(255 255 255 / .07);
+  background:
+    linear-gradient(var(--m1), var(--m1)) 0 0 / 46% 30% no-repeat,
+    linear-gradient(var(--m2), var(--m2)) 54% 0 / 46% 30% no-repeat,
+    linear-gradient(var(--m2), var(--m2)) 0 46% / 46% 30% no-repeat,
+    linear-gradient(var(--m3), var(--m3)) 54% 46% / 46% 30% no-repeat,
+    linear-gradient(var(--m4), var(--m4)) 0 92% / 46% 30% no-repeat,
+    linear-gradient(var(--m1), var(--m1)) 54% 92% / 46% 30% no-repeat;
+  transform: rotate(-8deg);
+  -webkit-mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%); mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%); }
+.principle::after { right: -30px; top: -40px; width: 38%; height: 150%; }
+.principle > * { position: relative; }
+/* light backgrounds: blue glass tiles instead of white */
+.hero-stage::before, .big-shot::before, .gallery-wrap .gallery::before, .rule::after { --m1: rgb(47 108 240 / .09); --m2: rgb(47 108 240 / .055); --m3: rgb(47 108 240 / .12); --m4: rgb(18 181 160 / .07); }
+.hero-stage::before { right: -60px; top: -50px; width: 44%; height: 90%; }
+.hero-stage::after { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -70px; bottom: -40px; width: 30%; height: 70%; border-radius: 18px;
+  background: linear-gradient(rgb(47 108 240 / .08), rgb(47 108 240 / .08)) 0 0 / 46% 46% no-repeat, linear-gradient(rgb(18 181 160 / .07), rgb(18 181 160 / .07)) 54% 54% / 46% 46% no-repeat;
+  transform: rotate(10deg); -webkit-mask: radial-gradient(110% 110% at 0% 100%, #000 30%, transparent 75%); mask: radial-gradient(110% 110% at 0% 100%, #000 30%, transparent 75%); }
+.big-shot::before { right: -40px; top: -40px; width: 50%; height: 80%; }
+.gallery-wrap .gallery::before { position: sticky; flex: 0 0 0; }
+.gallery-wrap { position: relative; }
+.gallery-wrap .gallery::before { display: none; }
+.gallery-wrap::before { content: ""; position: absolute; z-index: 0; pointer-events: none; right: -30px; bottom: -40px; width: 34%; height: 70%; border-radius: 18px;
+  background: linear-gradient(rgb(47 108 240 / .1), rgb(47 108 240 / .1)) 0 0 / 46% 46% no-repeat, linear-gradient(rgb(47 108 240 / .06), rgb(47 108 240 / .06)) 54% 0 / 46% 46% no-repeat, linear-gradient(rgb(18 181 160 / .08), rgb(18 181 160 / .08)) 54% 54% / 46% 46% no-repeat;
+  transform: rotate(-8deg); -webkit-mask: radial-gradient(110% 110% at 100% 100%, #000 30%, transparent 75%); mask: radial-gradient(110% 110% at 100% 100%, #000 30%, transparent 75%); }
+.gallery-wrap .gallery { position: relative; z-index: 1; background: radial-gradient(55% 80% at 0% 0%, rgb(79 141 255 / .22), transparent 70%), radial-gradient(45% 70% at 100% 100%, rgb(18 200 170 / .16), transparent 70%), rgb(228 235 246 / .72); }
+.rule::after { right: -30px; top: -60px; width: 30%; height: 220%; }
+.rule > * { position: relative; }
+
+/* context v4: two cards on the grid, muted "before" vs blue "after" */
+.ctx2 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--gap); }
+.cc { border-radius: var(--r-lg); padding: clamp(24px, 2.8vw, 34px); position: relative; overflow: hidden; isolation: isolate; }
+.cc.was { grid-column: 1 / span 6; background: #E3E8F1; }
+.cc.now { grid-column: 7 / span 6; color: #fff; background: radial-gradient(70% 90% at 100% 0%, rgb(18 200 170 / .4), transparent 60%), linear-gradient(150deg, #4F8DFF 0%, #2F6CF0 45%, #1447D6 100%); box-shadow: 0 22px 44px -24px rgb(20 71 214 / .8); }
+.cc.now::after { content: ""; position: absolute; z-index: -1; pointer-events: none; right: -40px; top: -40px; width: 46%; height: 70%; border-radius: 18px; transform: rotate(-8deg);
+  background: linear-gradient(rgb(255 255 255 / .16), rgb(255 255 255 / .16)) 0 0 / 46% 30% no-repeat, linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) 54% 0 / 46% 30% no-repeat, linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) 0 46% / 46% 30% no-repeat, linear-gradient(rgb(255 255 255 / .2), rgb(255 255 255 / .2)) 54% 46% / 46% 30% no-repeat, linear-gradient(rgb(255 255 255 / .12), rgb(255 255 255 / .12)) 54% 92% / 46% 30% no-repeat;
+  -webkit-mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%); mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 75%); }
+.cc-h { display: grid; gap: 8px; margin-bottom: 18px; }
+.cc-h b { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
+.cc.was .cc-h b { color: var(--ink-soft); }
+.cc.now .label { color: rgb(255 255 255 / .75); }
+.cc-l .c { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 0; font-size: 17px; line-height: 1.35; }
+.cc-l .c + .c { border-top: 1px solid rgb(23 42 79 / .08); }
+.cc.now .cc-l .c + .c { border-top-color: rgb(255 255 255 / .18); }
+.cc.was .c { color: var(--muted); }
+.cc.now .c { font-weight: 500; }
+.cc .c .n { font: 500 12px var(--mono); color: #9AA5BA; width: 20px; flex: none; }
+.cc .c .i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.cc.was .c .i { background: rgb(255 255 255 / .7); color: #98A3B8; }
+.cc.now .c .i { background: #fff; color: var(--green); box-shadow: 0 4px 10px -4px rgb(0 0 0 / .25); }
+@media (max-width: 860px) { .cc.was, .cc.now { grid-column: 1 / -1; } }
+
+/* unique decor per plaque, one visual language: translucent rounded shapes, tilted, fading out */
+.principle::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%270%27 y=%27164%27 width=%2732%27 height=%2736%27 rx=%2710%27 fill=%27white%27 fill-opacity=%270.08%27/%3E%3Crect x=%2740%27 y=%27128%27 width=%2732%27 height=%2772%27 rx=%2710%27 fill=%27white%27 fill-opacity=%270.11%27/%3E%3Crect x=%2780%27 y=%2792%27 width=%2732%27 height=%27108%27 rx=%2710%27 fill=%27white%27 fill-opacity=%270.14%27/%3E%3Crect x=%27120%27 y=%2756%27 width=%2732%27 height=%27144%27 rx=%2710%27 fill=%27white%27 fill-opacity=%270.17%27/%3E%3Crect x=%27160%27 y=%2720%27 width=%2732%27 height=%27180%27 rx=%2710%27 fill=%27white%27 fill-opacity=%270.22%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: 2% !important; top: auto !important; bottom: -10px; width: 30% !important; height: 110% !important; transform: rotate(-6deg) !important; border-radius: 0 !important; -webkit-mask: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 78%); mask: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 78%); }
+.cc.now::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%2750%27 y=%2710%27 width=%27140%27 height=%2796%27 rx=%2714%27 fill=%27white%27 fill-opacity=%270.1%27/%3E%3Crect x=%2730%27 y=%2750%27 width=%27140%27 height=%2796%27 rx=%2714%27 fill=%27white%27 fill-opacity=%270.14%27/%3E%3Crect x=%2710%27 y=%2790%27 width=%27140%27 height=%2796%27 rx=%2714%27 fill=%27white%27 fill-opacity=%270.2%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: -30px !important; top: -20px !important; width: 42% !important; height: 60% !important; transform: rotate(10deg) !important; border-radius: 0 !important; }
+.hero-stage::before { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%270%27 y=%27130%27 width=%2726%27 height=%2770%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.132%27/%3E%3Crect x=%2734%27 y=%2790%27 width=%2726%27 height=%27110%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.176%27/%3E%3Crect x=%2768%27 y=%27110%27 width=%2726%27 height=%2790%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.154%27/%3E%3Crect x=%27102%27 y=%2750%27 width=%2726%27 height=%27150%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%27136%27 y=%2770%27 width=%2726%27 height=%27130%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.198%27/%3E%3Crect x=%27170%27 y=%2710%27 width=%2726%27 height=%27190%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.264%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: -10px !important; top: -20px !important; width: 20% !important; height: 46% !important; transform: rotate(-6deg) !important; border-radius: 0 !important; -webkit-mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 78%); mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 78%); }
+.hero-stage::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%2770%27 cy=%27130%27 r=%2760%27 fill=%27%2312B5A0%27 fill-opacity=%270.176%27/%3E%3Ccircle cx=%27140%27 cy=%2770%27 r=%2744%27 fill=%27%232F6CF0%27 fill-opacity=%270.176%27/%3E%3Ccircle cx=%27150%27 cy=%27160%27 r=%2726%27 fill=%27%232F6CF0%27 fill-opacity=%270.132%27/%3E%3C/svg%3E") center / contain no-repeat !important; left: -50px !important; bottom: -60px !important; width: 26% !important; height: 60% !important; transform: none !important; border-radius: 0 !important; -webkit-mask: none !important; mask: none !important; }
+.big-shot { padding-right: clamp(40px, 6vw, 90px) !important; padding-top: clamp(30px, 4vw, 54px) !important; }
+.big-shot::before { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2790%27 fill=%27none%27 stroke=%27%232F6CF0%27 stroke-opacity=%270.132%27 stroke-width=%2714%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2764%27 fill=%27none%27 stroke=%27%232F6CF0%27 stroke-opacity=%270.198%27 stroke-width=%2714%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2738%27 fill=%27none%27 stroke=%27%2312B5A0%27 stroke-opacity=%270.22%27 stroke-width=%2714%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2714%27 fill=%27%232F6CF0%27 fill-opacity=%270.264%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: -60px !important; top: -60px !important; width: 40% !important; height: 70% !important; transform: none !important; border-radius: 0 !important; -webkit-mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 78%); mask: radial-gradient(120% 120% at 100% 0%, #000 30%, transparent 78%); }
+.gallery-wrap::before { display: none !important; background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%2720%27 y=%270%27 width=%27160%27 height=%27200%27 rx=%2718%27 fill=%27%232F6CF0%27 fill-opacity=%270.132%27/%3E%3Crect x=%2740%27 y=%2724%27 width=%27110%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%2740%27 y=%2752%27 width=%2780%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.176%27/%3E%3Crect x=%2740%27 y=%2780%27 width=%27120%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%2740%27 y=%27108%27 width=%2760%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.154%27/%3E%3Crect x=%2740%27 y=%27136%27 width=%27100%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.264%27/%3E%3Crect x=%2740%27 y=%27164%27 width=%2790%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.198%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: -20px !important; bottom: -30px !important; width: 22% !important; height: 70% !important; transform: rotate(-10deg) !important; border-radius: 0 !important; -webkit-mask: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 78%); mask: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 78%); }
+.rule::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%2710%27 y=%278%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.132%27/%3E%3Crect x=%2774%27 y=%278%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.198%27/%3E%3Crect x=%27138%27 y=%278%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.154%27/%3E%3Crect x=%2710%27 y=%2756%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%2774%27 y=%2756%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.264%27/%3E%3Crect x=%27138%27 y=%2756%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.176%27/%3E%3Crect x=%2710%27 y=%27104%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.154%27/%3E%3Crect x=%2774%27 y=%27104%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%27138%27 y=%27104%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.132%27/%3E%3Crect x=%2710%27 y=%27152%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.176%27/%3E%3Crect x=%2774%27 y=%27152%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.242%27/%3E%3Crect x=%27138%27 y=%27152%27 width=%2752%27 height=%2740%27 rx=%2710%27 fill=%27%232F6CF0%27 fill-opacity=%270.154%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: 2% !important; top: -30px !important; width: 18% !important; height: 180% !important; transform: rotate(-8deg) !important; border-radius: 0 !important; -webkit-mask: radial-gradient(120% 120% at 100% 50%, #000 30%, transparent 78%); mask: radial-gradient(120% 120% at 100% 50%, #000 30%, transparent 78%); }
+.gallery-wrap .gallery { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%2720%27 y=%270%27 width=%27160%27 height=%27200%27 rx=%2718%27 fill=%27%232F6CF0%27 fill-opacity=%270.132%27/%3E%3Crect x=%2740%27 y=%2724%27 width=%27110%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%2740%27 y=%2752%27 width=%2780%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.176%27/%3E%3Crect x=%2740%27 y=%2780%27 width=%27120%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.22%27/%3E%3Crect x=%2740%27 y=%27108%27 width=%2760%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.154%27/%3E%3Crect x=%2740%27 y=%27136%27 width=%27100%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.264%27/%3E%3Crect x=%2740%27 y=%27164%27 width=%2790%27 height=%2712%27 rx=%276%27 fill=%27%232F6CF0%27 fill-opacity=%270.198%27/%3E%3C/svg%3E") right -40px bottom -90px / 170px auto no-repeat, radial-gradient(55% 80% at 0% 0%, rgb(79 141 255 / .22), transparent 70%), radial-gradient(45% 70% at 100% 100%, rgb(18 200 170 / .16), transparent 70%), #E4EBF6 !important; }
+
+/* headings in deep blue, numbers in a refined blue → sky gradient */
+h1, h2, h3, .head h2, .cc.was .cc-h b, .fact-t .val, .member h3, .contact h2 { color: var(--head); }
+.principle h3, .cc.now .cc-h b { color: #fff; }
+.nums b, .stats .tile:not(.hl) b, .market b, .mini b, .stats .tile:not(.hl) b.bl, .nums b.bl, .grad {
+  background: linear-gradient(135deg, #1A43C9 0%, #2F6CF0 48%, #6DB4FF 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+.stats b small, .market b small { -webkit-text-fill-color: transparent; }
+
+/* v5: no stage panels behind screens and video, decor only in free zones */
+.big-shot, .demo-v { background: none !important; padding: 0 !important; border-radius: 0; }
+.big-shot::before { display: none !important; }
+.gallery-wrap .gallery { background: none !important; padding: 4px 2px 24px !important; margin: 0 -2px !important; border-radius: 0 !important; }
+.gallery-wrap::before { display: none !important; }
+.demo-v .win { border-radius: 20px; }
+/* two-line number captions */
+.nums p .l, .stats p .l { display: block; }
+@media (max-width: 860px) { .nums p { font-size: 14.5px; } }
+@media (max-width: 380px) { .nums p { font-size: 13px; } }
+/* principle: POS terminal on the right */
+.principle::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 220 200%27%3E%3Crect x=%2730%27 y=%278%27 width=%27160%27 height=%27108%27 rx=%2716%27 fill=%27white%27 fill-opacity=%27.16%27/%3E%3Crect x=%2744%27 y=%2722%27 width=%27132%27 height=%2780%27 rx=%278%27 fill=%27white%27 fill-opacity=%27.14%27/%3E%3Crect x=%2758%27 y=%2738%27 width=%2760%27 height=%279%27 rx=%274.5%27 fill=%27white%27 fill-opacity=%27.35%27/%3E%3Crect x=%2758%27 y=%2756%27 width=%2792%27 height=%279%27 rx=%274.5%27 fill=%27white%27 fill-opacity=%27.22%27/%3E%3Crect x=%2758%27 y=%2774%27 width=%2744%27 height=%2712%27 rx=%276%27 fill=%27white%27 fill-opacity=%27.4%27/%3E%3Cpath d=%27M90 116h40l10 42H80z%27 fill=%27white%27 fill-opacity=%27.12%27/%3E%3Crect x=%2740%27 y=%27158%27 width=%27140%27 height=%2722%27 rx=%2711%27 fill=%27white%27 fill-opacity=%27.18%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: clamp(24px, 4vw, 56px) !important; top: 50% !important; bottom: auto !important; width: 210px !important; height: 190px !important; transform: translateY(-50%) rotate(-6deg) !important; -webkit-mask: none !important; mask: none !important; }
+/* context card: big check in the header corner */
+.cc.now::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2792%27 fill=%27white%27 fill-opacity=%27.1%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2766%27 fill=%27white%27 fill-opacity=%27.14%27/%3E%3Cpath d=%27M70 102l20 20 40-44%27 fill=%27none%27 stroke=%27white%27 stroke-opacity=%27.75%27 stroke-width=%2714%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: 24px !important; top: 22px !important; width: 104px !important; height: 104px !important; transform: none !important; -webkit-mask: none !important; mask: none !important; }
+.cc.now .cc-h { padding-right: 120px; min-height: 104px; }
+/* access rule: lock on the right */
+.rule { padding-right: clamp(32px, 22%, 260px) !important; }
+.rule::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Cpath d=%27M64 92V70a36 36 0 0 1 72 0v22%27 fill=%27none%27 stroke=%27%25232F6CF0%27 stroke-opacity=%27.22%27 stroke-width=%2716%27 stroke-linecap=%27round%27/%3E%3Crect x=%2740%27 y=%2788%27 width=%27120%27 height=%2796%27 rx=%2724%27 fill=%27%25232F6CF0%27 fill-opacity=%27.14%27/%3E%3Ccircle cx=%27100%27 cy=%27128%27 r=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%27.35%27/%3E%3Crect x=%2794%27 y=%27134%27 width=%2712%27 height=%2726%27 rx=%276%27 fill=%27%25232F6CF0%27 fill-opacity=%27.35%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: clamp(24px, 4vw, 56px) !important; top: 50% !important; width: 150px !important; height: 150px !important; transform: translateY(-50%) rotate(-8deg) !important; -webkit-mask: none !important; mask: none !important; }
+/* hero: soft screen mosaics in the free corners */
+.hero-stage::before { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%270%27 y=%270%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%270.09%27/%3E%3Crect x=%27104%27 y=%270%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%270.06%27/%3E%3Crect x=%270%27 y=%2772%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%270.06%27/%3E%3Crect x=%27104%27 y=%2772%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%270.11%27/%3E%3Crect x=%270%27 y=%27144%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%270.04%27/%3E%3Crect x=%27104%27 y=%27144%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%25232F6CF0%27 fill-opacity=%270.07%27/%3E%3C/svg%3E") center / contain no-repeat !important; right: -30px !important; top: -30px !important; width: 220px !important; height: 220px !important; transform: rotate(-8deg) !important; -webkit-mask: none !important; mask: none !important; }
+.hero-stage::after { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect x=%270%27 y=%270%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%252312B5A0%27 fill-opacity=%270.09%27/%3E%3Crect x=%27104%27 y=%270%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%252312B5A0%27 fill-opacity=%270.06%27/%3E%3Crect x=%270%27 y=%2772%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%252312B5A0%27 fill-opacity=%270.06%27/%3E%3Crect x=%27104%27 y=%2772%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%252312B5A0%27 fill-opacity=%270.11%27/%3E%3Crect x=%270%27 y=%27144%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%252312B5A0%27 fill-opacity=%270.04%27/%3E%3Crect x=%27104%27 y=%27144%27 width=%2792%27 height=%2760%27 rx=%2712%27 fill=%27%252312B5A0%27 fill-opacity=%270.07%27/%3E%3C/svg%3E") center / contain no-repeat !important; left: -40px !important; bottom: -40px !important; width: 200px !important; height: 200px !important; transform: rotate(10deg) !important; -webkit-mask: none !important; mask: none !important; }
+@media (max-width: 760px) { .principle::after, .rule::after { display: none; } .rule { padding-right: clamp(22px, 2.6vw, 32px) !important; } .cc.now::after { width: 64px !important; height: 64px !important; right: 18px !important; top: 18px !important; } .cc.now .cc-h { padding-right: 76px; min-height: 64px; } .hero-stage::before, .hero-stage::after { width: 120px !important; height: 120px !important; } }
+
+/* rule on the 12-col grid */
+.rule { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 16px; align-items: start; padding: clamp(24px, 3vw, 36px) !important; }
+.rule .r-left { grid-column: 1 / span 6; display: flex; align-items: center; gap: 14px; }
+.rule .r-right { grid-column: 7 / span 6; }
+.rule .r-right h3 { margin: 0 0 10px; font-size: clamp(22px, 2.2vw, 30px); }
+.rule::after { left: clamp(40px, 22%, 300px) !important; right: auto !important; top: 50% !important; }
+@media (max-width: 860px) { .rule .r-left, .rule .r-right { grid-column: 1 / -1; } .rule::after { display: none; } }
+/* stats on mobile: compact 2-column grid */
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+  .stats .hl { grid-column: 1 / -1 !important; }
+  .stats .tile:not(.hl) { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; align-content: start; padding: 16px 16px 18px !important; border-radius: 20px; }
+  .stats .tile:not(.hl) b { font-size: 34px !important; }
+  .stats .tile:not(.hl) p { font-size: 13.5px; }
+}
+@media (max-width: 360px) { .stats .tile:not(.hl) p { font-size: 12.5px; } .stats .tile:not(.hl) { padding: 14px 12px 16px !important; } }
+/* back to top */
+.to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 60; width: 60px; height: 60px; border-radius: 50%; padding: 0; cursor: pointer; display: grid; place-items: center; background: linear-gradient(180deg, #fff 0%, #f1f4f9 100%); color: var(--ink); border: 1px solid rgb(19 26 36 / .1); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgb(19 26 36 / .07), 0 1px 2px rgb(19 26 36 / .1), 0 14px 30px -10px rgb(19 26 36 / .4); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.16,1,.3,1); }
+.to-top.on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+.to-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.to-top .ring circle { fill: none; stroke-width: 3; }
+.to-top .ring .trk { stroke: rgb(19 26 36 / .08); }
+.to-top .ring .val { stroke: var(--cu); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: calc(163.4 * (1 - var(--p, 0))); }
+@media (max-width: 600px) { .to-top { width: 52px; height: 52px; } }
+</style>
+<link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=4" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<style id="site-cursor">@media (pointer: fine) { html, body { cursor: url("/cursor.svg?v=4") 7 5, auto; } a, button, [role="button"], [role="tab"], label, summary, select, .dd-btn, .dd-opt, .case { cursor: url("/cursor-link.svg?v=4") 7 5, pointer; } input, textarea { cursor: text; } }</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="home-card" href="../" title="На главную / Home"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#131317"/><circle cx="26.5" cy="39" r="9.8" fill="none" stroke="#fff" stroke-width="7"/><rect x="32.8" y="15.5" width="7" height="34.4" rx=".7" fill="#fff"/><circle cx="47.2" cy="45.6" r="5.2" fill="#EB4F2A"/></svg><span class="hc-t"><b><span class="ru">Дана Орынбетова</span><span class="en">Dana Orynbetova</span></b><small><span class="ru">UX/UI-дизайнер</span><span class="en">UX/UI designer</span></small></span></a>
+    <nav class="nav" aria-label="Разделы / Sections">
+      <button type="button" data-go="context"><span class="ru">Контекст</span><span class="en">Context</span></button>
+      <button type="button" data-go="demo"><span class="ru">Видео</span><span class="en">Video</span></button>
+      <button type="button" data-go="pos"><span class="ru">Касса</span><span class="en">POS</span></button>
+      <button type="button" data-go="admin"><span class="ru">Управление</span><span class="en">Back office</span></button>
+      <button type="button" data-go="next"><span class="ru">Что дальше</span><span class="en">What's next</span></button>
+      <button type="button" data-go="contact"><span class="ru">Контакты</span><span class="en">Contact</span></button>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumbs"><a href="../"><span class="ru">Все кейсы</span><span class="en">All case studies</span></a><span>/</span><span aria-current="page">Retail POS</span></nav>
+      <div class="hero-top">
+        <div>
+          <span class="pill"><span class="dot"></span><span class="ru">Кейс · Касса и управление магазином</span><span class="en">Case study · POS and store back office</span></span>
+          <h1><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8DFF"/><stop offset="1" stop-color="#1F55D8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#rpg)"/><text x="32" y="41.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">RP</text></svg>Retail POS</h1>
+        </div>
+        <div>
+          <p class="lead ru">Одна система для магазина: касса для кассира и панель управления для владельца. Я спроектировала обе части и собрала кликабельный прототип</p>
+          <p class="lead en">One system for a store: a POS for the cashier and a back office for the owner. I designed both parts and built a clickable prototype</p>
+          <div class="demo-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span class="ru">Демо-версия: продукт готовится к разработке</span><span class="en">Demo version: the product is heading into development</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="win w1"><div class="bar"><i></i><i></i><i></i><span class="ru">Управление · Дашборд</span><span class="en">Back office · Dashboard</span></div><img class="full" src="img/adm-dash-xl.webp" width="2400" height="1703" data-alt-ru="Дашборд владельца: выручка, чеки, средний чек, прибыль и блок «Требует внимания»" data-alt-en="Owner dashboard: revenue, receipts, average check, profit and an Attention block" alt=""></div>
+      </div>
+
+      <div class="bento facts">
+        <div class="tile s3 fact-t"><span class="label"><span class="ru">Роль</span><span class="en">Role</span></span><span class="val"><span class="ru">UX/UI-дизайнер</span><span class="en">UX/UI designer</span></span></div>
+        <div class="tile s3 fact-t"><span class="label"><span class="ru">Срок</span><span class="en">Timeline</span></span><span class="val"><span class="ru">≈ 2 месяца</span><span class="en">≈ 2 months</span></span></div>
+        <div class="tile s3 fact-t"><span class="label"><span class="ru">Платформы</span><span class="en">Platforms</span></span><span class="val"><span class="ru">Сенсорная касса · Веб</span><span class="en">Touch POS · Web</span></span></div>
+        <div class="tile s3 fact-t"><span class="label"><span class="ru">Статус</span><span class="en">Status</span></span><span class="val"><span class="ru">Демо, до разработки</span><span class="en">Demo, pre-development</span></span></div>
+        <div class="tile s12 nums">
+          <div><b class="bl">2</b><p><span class="ru"><span class="l">части: касса</span><span class="l">и управление</span></span><span class="en"><span class="l">parts: POS</span><span class="l">+ back office</span></span></p></div>
+          <div><b>5</b><p><span class="ru"><span class="l">ролей</span><span class="l">с правами</span></span><span class="en"><span class="l">roles</span><span class="l">with rights</span></span></p></div>
+          <div><b>5</b><p><span class="ru"><span class="l">видов оплаты</span><span class="l">с Kaspi QR</span></span><span class="en"><span class="l">payment types</span><span class="l">incl. Kaspi QR</span></span></p></div>
+          <div><b>6</b><p><span class="ru"><span class="l">отчётов</span><span class="l">с прибылью</span></span><span class="en"><span class="l">reports</span><span class="l">incl. profit</span></span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 NUMBERS -->
+  <section class="block" id="numbers">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">01</span> <span class="dot"></span> <span class="ru">В цифрах</span><span class="en">By the numbers</span></span>
+        <div>
+          <h2><span class="ru">Проект в цифрах</span><span class="en">The project in numbers</span></h2>
+          <p class="ru">Продукт ещё не запущен, поэтому здесь объём работы: сколько экранов, сценариев и правил я спроектировала за ≈2 месяца</p>
+          <p class="en">The product hasn't launched yet, so these numbers show the scope: how many screens, flows and rules I designed in ≈2 months</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="tile hl"><span class="label"><span class="ru">Прототип</span><span class="en">Prototype</span></span><div><b>35+</b><p><span class="ru">экранов и состояний в кликабельном прототипе: касса, управление, окна и ошибки</span><span class="en">screens and states in the clickable prototype: POS, back office, dialogs and errors</span></p></div></div>
+        <div class="tile"><b class="bl">10</b><p><span class="ru"><span class="l">разделов</span><span class="l">управления</span></span><span class="en"><span class="l">back office</span><span class="l">sections</span></span></p></div><div class="tile"><b>5</b><p><span class="ru"><span class="l">шагов смены</span><span class="l">кассира</span></span><span class="en"><span class="l">cashier</span><span class="l">shift steps</span></span></p></div><div class="tile"><b>4</b><p><span class="ru"><span class="l">складских</span><span class="l">документа</span></span><span class="en"><span class="l">stock</span><span class="l">documents</span></span></p></div><div class="tile"><b class="bl">1</b><p><span class="ru"><span class="l">каталог</span><span class="l">на все кассы</span></span><span class="en"><span class="l">catalog for</span><span class="l">all registers</span></span></p></div><div class="tile"><b>30</b><p><span class="ru"><span class="l">слайдов</span><span class="l">в презентации</span></span><span class="en"><span class="l">slides in</span><span class="l">the pitch deck</span></span></p></div><div class="tile"><b>5<small><span class="ru">мин</span><span class="en">min</span></small></b><p><span class="ru"><span class="l">блокировка</span><span class="l">за 3 ошибки PIN</span></span><span class="en"><span class="l">sign-in lock</span><span class="l">after 3 wrong PINs</span></span></p></div>
+<div class="tile"><b>4</b><p><span class="ru"><span class="l">периода</span><span class="l">на дашборде</span></span><span class="en"><span class="l">dashboard</span><span class="l">periods</span></span></p></div><div class="tile"><b class="bl">3</b><p><span class="ru"><span class="l">механики</span><span class="l">продвижения</span></span><span class="en"><span class="l">promotion</span><span class="l">tools</span></span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 CONTEXT -->
+  <section class="block" id="context">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">02</span> <span class="dot"></span> <span class="ru">Контекст</span><span class="en">Context</span></span>
+        <div>
+          <h2><span class="ru">Владелец узнаёт последним</span><span class="en">The owner finds out last</span></h2>
+          <p class="ru">Магазин работает каждый день, а остатки лежат в таблице, долги в тетради, недостачу в кассе находят только вечером. За каждой цифрой владельцу приходится ехать или звонить</p>
+          <p class="en">The store runs every day, yet stock lives in a spreadsheet, debts in a notebook, and a cash shortage only shows up in the evening. For every number the owner has to drive over or call</p>
+        </div>
+      </div>
+      <div class="ctx2">
+        <div class="cc was"><div class="cc-h"><span class="label"><span class="ru">Как было</span><span class="en">Before</span></span><b><span class="ru">Таблица, тетрадь и звонки</span><span class="en">Spreadsheets, notebooks and calls</span></b></div><div class="cc-l" id="pains-a"></div></div>
+        <div class="cc now"><div class="cc-h"><span class="label"><span class="ru">Что даёт Retail POS</span><span class="en">What Retail POS gives</span></span><b><span class="ru">Всё видно в одной системе</span><span class="en">Everything visible in one system</span></b></div><div class="cc-l" id="pains-b"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 BRIEF -->
+  <section class="block" id="brief">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">03</span> <span class="dot"></span> <span class="ru">Задача</span><span class="en">The task</span></span>
+        <div>
+          <h2><span class="ru">Две части одной системы</span><span class="en">Two parts of one system</span></h2>
+          <p class="ru">По брифу команды я разложила продукт на две части с разными людьми и устройствами. Касса работает в торговом зале на планшете или сенсорном терминале, управление открывают на ноутбуке. В компании может быть несколько магазинов и касс</p>
+          <p class="en">Working from the team's brief, I split the product into two parts with different people and devices. The POS runs on the shop floor on a tablet or touch terminal, the back office opens on a laptop. A company can have several stores and registers</p>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="tile s12 principle">
+          <span class="label"><span class="ru">Главный принцип</span><span class="en">Core principle</span></span>
+          <h3><span class="ru">Кассир не должен изучать интерфейс: продажа проходит за пять коротких шагов</span><span class="en">A cashier shouldn't have to learn the interface: a sale takes five short steps</span></h3>
+          <div class="flow" id="flow"></div>
+        </div>
+        <div class="tile s6 part">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg></span>
+          <h3><span class="ru">Касса</span><span class="en">POS</span></h3>
+          <p class="ru">В торговом зале, у кассира. Крупные кнопки под палец, сканер и весы, работа без лишних настроек</p>
+          <p class="en">On the shop floor, at the register. Finger-sized buttons, scanner and scales, no settings in the way</p>
+          <div class="who"><span class="chip"><span class="ru">Кассир</span><span class="en">Cashier</span></span><span class="chip"><span class="ru">Старший кассир</span><span class="en">Senior cashier</span></span></div>
+        </div>
+        <div class="tile s6 part">
+          <span class="ic tint-t"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          <h3><span class="ru">Управление</span><span class="en">Back office</span></h3>
+          <p class="ru">На ноутбуке или компьютере. Деньги, товар и люди по всем магазинам или по каждому отдельно</p>
+          <p class="en">On a laptop or desktop. Money, stock and people across all stores or for each one</p>
+          <div class="who"><span class="chip"><span class="ru">Администратор</span><span class="en">Administrator</span></span><span class="chip"><span class="ru">Кладовщик</span><span class="en">Stock keeper</span></span><span class="chip"><span class="ru">Владелец</span><span class="en">Owner</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 DEMO -->
+  <section class="block" id="demo">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">04</span> <span class="dot"></span> <span class="ru">Прототип</span><span class="en">Prototype</span></span>
+        <div>
+          <h2><span class="ru">Прототип за минуту</span><span class="en">The prototype in a minute</span></h2>
+          <p class="ru">Запись экрана из кликабельного прототипа: кассир входит по PIN, пробивает чек, принимает оплату, а владелец видит итоги дня в управлении</p>
+          <p class="en">A screen recording of the clickable prototype: the cashier signs in with a PIN, rings up a sale and takes payment, and the owner sees the day in the back office</p>
+        </div>
+      </div>
+      <div class="big-shot demo-v">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span><span class="ru">Retail POS · кликабельный прототип</span><span class="en">Retail POS · clickable prototype</span></span></div>
+          <div class="player" id="player">
+            <video id="demo-video" src="img/demo.mp4" poster="img/demo-poster.webp" width="1440" height="900" muted loop playsinline preload="auto" autoplay></video>
+            <button class="p-center" type="button" aria-label="Пауза / Pause"><svg class="ic-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.6 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.13 4.75a1 1 0 0 0-1.53.85z"/></svg><svg class="ic-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
+            <div class="p-bar">
+              <button class="p-btn p-toggle" type="button" aria-label="Пауза / Pause"><svg class="ic-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.6 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.13 4.75a1 1 0 0 0-1.53.85z"/></svg><svg class="ic-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
+              <span class="p-time"><b id="p-cur">0:00</b> / <span id="p-dur">0:50</span></span>
+              <div class="p-track" id="p-track" role="slider" tabindex="0" aria-label="Перемотка / Seek" aria-valuemin="0" aria-valuemax="100"><div class="p-fill" id="p-fill"></div><div class="p-ticks" id="p-ticks"></div></div>
+              <button class="p-btn p-fs" type="button" aria-label="Во весь экран / Fullscreen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chapters" id="chapters"><button type="button" data-t="0"><i>0:00</i><span class="ru">Вход по PIN</span><span class="en">PIN sign-in</span></button><button type="button" data-t="6"><i>0:06</i><span class="ru">Поиск товара</span><span class="en">Item search</span></button><button type="button" data-t="11"><i>0:11</i><span class="ru">Быстрые товары</span><span class="en">Quick items</span></button><button type="button" data-t="15"><i>0:15</i><span class="ru">Оплата и сдача</span><span class="en">Payment and change</span></button><button type="button" data-t="28"><i>0:28</i><span class="ru">Смена</span><span class="en">Shift</span></button><button type="button" data-t="30"><i>0:30</i><span class="ru">Дашборд</span><span class="en">Dashboard</span></button><button type="button" data-t="40"><i>0:40</i><span class="ru">Склад и отчёты</span><span class="en">Stock and reports</span></button></div>
+    </div>
+  </section>
+
+  <!-- 05 POS -->
+  <section class="block" id="pos">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">05</span> <span class="dot"></span> <span class="ru">Касса</span><span class="en">POS</span></span>
+        <div>
+          <h2><span class="ru">Один день за кассой</span><span class="en">A day at the register</span></h2>
+          <p class="ru">Я разложила работу кассира на пять шагов смены и для каждого сделала короткий сценарий: от входа по PIN-коду до сверки денег вечером</p>
+          <p class="en">I broke the cashier's work into five shift steps and gave each one a short flow: from the PIN sign-in to counting the cash in the evening</p>
+        </div>
+      </div>
+      <div class="steps" id="steps"></div>
+
+      <div class="gallery-wrap">
+        <div class="gallery-bar">
+          <div class="gt"><span class="label"><span class="ru">Экраны кассы</span><span class="en">POS screens</span></span><h3><span class="ru">Смена от начала до конца</span><span class="en">A shift from start to finish</span></h3></div>
+          <div class="arrows">
+            <button class="arrow" type="button" data-dir="-1" aria-label="Назад / Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-dir="1" aria-label="Вперёд / Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="gallery" id="g-pos"></div>
+      </div>
+
+      <div class="bento" style="margin-top: clamp(20px, 3vw, 36px)" id="pos-dec"></div>
+    </div>
+  </section>
+
+  <!-- 04 ADMIN -->
+  <section class="block" id="admin">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">06</span> <span class="dot"></span> <span class="ru">Управление</span><span class="en">Back office</span></span>
+        <div>
+          <h2><span class="ru">Место владельца</span><span class="en">The owner's seat</span></h2>
+          <p class="ru">Всё, что кассир сделал за день, сразу видно в управлении. Владелец переключает магазин и период прямо на дашборде: сегодня, вчера, неделя или месяц</p>
+          <p class="en">Everything the cashier did during the day shows up in the back office right away. The owner switches the store and the period right on the dashboard: today, yesterday, week or month</p>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="s8 big-shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="ru">Дашборд</span><span class="en">Dashboard</span></div><img src="img/adm-dash.webp" width="1600" height="1000" loading="lazy" data-alt-ru="Дашборд: выручка 1 285 400 ₸, 412 чеков, средний чек 3 120 ₸, валовая прибыль 321 400 ₸" data-alt-en="Dashboard: revenue 1,285,400 ₸, 412 receipts, average check 3,120 ₸, gross profit 321,400 ₸" alt=""></div></div>
+        <div class="tile s4 sig">
+          <span class="label"><span class="ru">Требует внимания</span><span class="en">Needs attention</span></span>
+          <div class="row r1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span><b><span class="ru">Недостача 12 400 ₸</span><span class="en">Shortage 12,400 ₸</span></b><small><span class="ru">Касса 2 · Данияр К.</span><span class="en">Register 2 · Daniyar K.</span></small></span></div>
+          <div class="row r2"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span><b><span class="ru">Закончилось масло</span><span class="en">Out of butter</span></b><small><span class="ru">3 отказа покупателям сегодня</span><span class="en">3 customers turned away today</span></small></span></div>
+          <div class="row r3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span><b><span class="ru">Просрочка 148 600 ₸</span><span class="en">Overdue 148,600 ₸</span></b><small><span class="ru">ТОО «Достар Кафе» · 4 дня</span><span class="en">Dostar Cafe LLP · 4 days</span></small></span></div>
+          <p class="note ru">Главное система показывает сама: недостача больше не вечерний сюрприз, а сигнал с автором и суммой</p>
+          <p class="note en">The system surfaces what matters by itself: a shortage is no longer an evening surprise but a signal with a name and an amount</p>
+        </div>
+      </div>
+      <div class="bento" style="margin-top: var(--gap)">
+        <div class="tile s4 mini"><b>4</b><h3><span class="ru">складских документа</span><span class="en">stock documents</span></h3><p class="ru">Каталог один на все кассы, а остатки обновляются сами после проведения документа</p><p class="en">One catalog for every register, and stock updates itself once a document is posted</p><div class="chips"><span class="chip"><span class="ru">Приход</span><span class="en">Receipt</span></span><span class="chip"><span class="ru">Перемещение</span><span class="en">Transfer</span></span><span class="chip"><span class="ru">Списание</span><span class="en">Write-off</span></span><span class="chip"><span class="ru">Инвентаризация</span><span class="en">Stocktake</span></span></div></div>
+        <div class="tile s4 mini"><b>3</b><h3><span class="ru">механики продвижения</span><span class="en">promotion tools</span></h3><p class="ru">Настраиваются на одном экране в управлении</p><p class="en">Set up on one screen in the back office</p><div class="chips"><span class="chip"><span class="ru">Акция −10% на категорию</span><span class="en">−10% on a category</span></span><span class="chip"><span class="ru">Промокод ОСЕНЬ26</span><span class="en">Promo code ОСЕНЬ26</span></span><span class="chip"><span class="ru">Бонусы 2%</span><span class="en">2% bonuses</span></span></div></div>
+        <div class="tile s4 mini"><b>6</b><h3><span class="ru">отчётов с экспортом</span><span class="en">reports with export</span></h3><p class="ru">За любой период, по всем магазинам или по одному. Прибыль вынесена как главный показатель</p><p class="en">For any period, across all stores or one. Profit is the headline number</p><div class="chips"><span class="chip"><span class="ru">Продажи</span><span class="en">Sales</span></span><span class="chip"><span class="ru">Товары</span><span class="en">Products</span></span><span class="chip"><span class="ru">Кассы</span><span class="en">Registers</span></span><span class="chip"><span class="ru">Сотрудники</span><span class="en">Staff</span></span><span class="chip"><span class="ru">Склад</span><span class="en">Stock</span></span><span class="chip"><span class="ru">Прибыль</span><span class="en">Profit</span></span></div></div>
+      </div>
+
+      <div class="gallery-wrap">
+        <div class="gallery-bar">
+          <div class="gt"><span class="label"><span class="ru">Экраны управления</span><span class="en">Back office screens</span></span><h3><span class="ru">Деньги, товар и люди</span><span class="en">Money, stock and people</span></h3></div>
+          <div class="arrows">
+            <button class="arrow" type="button" data-dir="-1" aria-label="Назад / Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-dir="1" aria-label="Вперёд / Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="gallery" id="g-adm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ROLES -->
+  <section class="block" id="roles">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">07</span> <span class="dot"></span> <span class="ru">Роли</span><span class="en">Roles</span></span>
+        <div>
+          <h2><span class="ru">Пять ролей, свои права</span><span class="en">Five roles, own permissions</span></h2>
+          <p class="ru">У каждого сотрудника только те права, которые нужны ему для работы. В таблице главные, а в настройках их больше: скидки, отложенные чеки, кассовые операции, удаление позиции</p>
+          <p class="en">Each employee gets only the permissions their job needs. The table shows the main ones; settings hold more: discounts, parked receipts, cash operations, deleting a line</p>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="tile s12 roles-t"><table id="roles-table"></table></div>
+        <div class="tile s12 rule">
+          <div class="r-left"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.5 8 9 4.6-.5 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="label"><span class="ru">Правило доступа</span><span class="en">Access rule</span></span></div>
+          <div class="r-right">
+            <h3><span class="ru">Недоступное лучше скрыть</span><span class="en">Hide what isn’t allowed</span></h3>
+            <p class="ru">Кассир видит только свои действия. Возврат и смену цены делает старший кассир, а критичные операции просят подтверждение</p>
+            <p class="en">A cashier sees only their own actions. Refunds and price changes belong to the senior cashier, and critical operations ask for confirmation</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 NEXT -->
+  <section class="block" id="next">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">08</span> <span class="dot"></span> <span class="ru">Что дальше</span><span class="en">What's next</span></span>
+        <div>
+          <h2><span class="ru">От прототипа к магазину</span><span class="en">From prototype to store</span></h2>
+          <p class="ru">Кликабельный прототип в браузере можно пройти руками: от продажи до закрытия смены. Для показов я сделала презентацию и промо-ролик. Настоящих оплат, банков и ОФД в демо пока нет, это следующий этап</p>
+          <p class="en">The clickable prototype runs in a browser and can be walked through by hand, from a sale to closing the shift. For pitches I made a deck and a promo video. Real payments, banks and fiscal data aren't in the demo yet; that's the next stage</p>
+        </div>
+      </div>
+      <div class="road">
+        <div class="tile done"><span class="st"><span class="ru">Готово</span><span class="en">Done</span></span><h3><span class="ru">Прототип</span><span class="en">Prototype</span></h3><p class="ru">Касса и управление, которые можно пройти руками, плюс презентация и видео</p><p class="en">A POS and back office you can click through, plus a deck and a video</p></div>
+        <div class="tile"><span class="st"><span class="ru">Следующий этап</span><span class="en">Next stage</span></span><h3><span class="ru">Разработка</span><span class="en">Development</span></h3><p class="ru">Рабочая версия кассы и управления</p><p class="en">A working version of the POS and back office</p></div>
+        <div class="tile"><span class="st"><span class="ru">Потом</span><span class="en">Then</span></span><h3><span class="ru">Подключения</span><span class="en">Integrations</span></h3><p class="ru">Kaspi, банки и ОФД</p><p class="en">Kaspi, banks and the fiscal data operator</p></div>
+      </div>
+      <div class="tile market" style="margin-top: var(--gap)">
+        <div><b>26,4<small><span class="ru">трлн ₸</span><span class="en">trn ₸</span></small></b><p><span class="ru">розничный оборот Казахстана за 2025 год</span><span class="en">Kazakhstan's retail turnover in 2025</span></p></div>
+        <div><b>200 000+</b><p><span class="ru">торговых объектов в рознице</span><span class="en">retail outlets</span></p></div>
+      </div>
+      <p class="src"><span class="ru">Рынок целиком, а не доля продукта · Источники: finprom.kz, INFOLine</span><span class="en">The whole market, not the product's share · Sources: finprom.kz, INFOLine</span></p>
+    </div>
+  </section>
+
+  <!-- 07 TEAM -->
+  <section class="block" id="team">
+    <div class="wrap">
+      <div class="head">
+        <span class="label row"><span class="num">09</span> <span class="dot"></span> <span class="ru">Команда</span><span class="en">Team</span></span>
+        <h2><span class="ru">Команда проекта</span><span class="en">Project team</span></h2>
+      </div>
+      <div class="bento">
+        <div class="tile s6 member lead-card">
+          <span class="label row"><span class="dot"></span><span class="ru">Я · UX/UI-дизайнер</span><span class="en">Me · UX/UI designer</span></span>
+          <h3><span class="ru">Дана Орынбетова</span><span class="en">Dana Orynbetova</span></h3>
+          <ul class="list">
+            <li><span class="dot"></span><span><span class="ru">Структура, роли и сценарии кассы и управления</span><span class="en">Structure, roles and flows for the POS and back office</span></span></li>
+            <li><span class="dot"></span><span><span class="ru">Интерфейс и дизайн-система обеих частей</span><span class="en">UI and design system for both parts</span></span></li>
+            <li><span class="dot"></span><span><span class="ru">Кликабельный прототип в браузере</span><span class="en">A clickable browser prototype</span></span></li>
+            <li><span class="dot"></span><span><span class="ru">Презентация и промо-видео для показов</span><span class="en">Pitch deck and promo video</span></span></li>
+          </ul>
+        </div>
+        <div class="s6" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)">
+          <div class="tile member"><span class="role"><span class="ru">Руководство</span><span class="en">Leadership</span></span><h3><span class="ru">Технический директор</span><span class="en">CTO</span></h3></div>
+          <div class="tile member"><span class="role"><span class="ru">Разработка</span><span class="en">Engineering</span></span><h3><span class="ru">Фронтенд-разработчик</span><span class="en">Front-end developer</span></h3></div>
+          <div class="tile member"><span class="role"><span class="ru">Разработка</span><span class="en">Engineering</span></span><h3><span class="ru">Бэкенд-разработчик</span><span class="en">Back-end developer</span></h3></div>
+          <div class="tile member"><span class="role"><span class="ru">Срок</span><span class="en">Timeline</span></span><h3><span class="ru">≈ 2 месяца</span><span class="en">≈ 2 months</span></h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="label row"><span class="dot"></span><span class="ru">Контакты</span><span class="en">Contact</span></span>
+      <h2><span class="ru">Дана Орынбетова<br>UX/UI-дизайнер</span><span class="en">Dana Orynbetova<br>UX/UI designer</span></h2>
+      <div class="links">
+        <a class="btn solid" href="https://t.me/orynbetova" target="_blank" rel="noopener">Telegram <small>@orynbetova</small></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/%D0%B4%D0%B0%D0%BD%D0%B0-%D0%BE%D1%80%D1%8B%D0%BD%D0%B1%D0%B5%D1%82%D0%BE%D0%B2%D0%B0-54a24b240" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a class="btn ghost" href="https://www.behance.net/orynbetova" target="_blank" rel="noopener">Behance <span>↗</span></a>
+        <a class="btn ghost" href="mailto:orynbetova777@gmail.com">orynbetova777@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap line">
+    <span>© 2026 <span class="ru">Дана Орынбетова</span><span class="en">Dana Orynbetova</span></span>
+    <span>Retail POS · <span class="ru">демо-версия</span><span class="en">demo version</span></span>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Наверх / Back to top"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="trk" cx="30" cy="30" r="26"/><circle class="val" cx="30" cy="30" r="26"/></svg><svg class="up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+
+<script>
+(function () {
+  var R = function (ru, en) { return '<span class="ru">' + ru + '</span><span class="en">' + en + '</span>'; };
+  var CHK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>';
+  var X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var AR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  /* context */
+  var pains = [
+    ["Остатки — в таблице", "Stock lives in a spreadsheet", "Остатки обновляются сами", "Stock updates itself"],
+    ["Долги — в тетради", "Debts live in a notebook", "Долг записан за клиентом из базы", "Debt is tied to a customer record"],
+    ["Недостачу находят только вечером", "A shortage only shows up in the evening", "Система сама показывает, сходится ли касса", "The system shows whether the cash adds up"],
+    ["Непонятно, кто пробил чек", "Nobody knows who rang up a sale", "Каждая продажа — за конкретным кассиром", "Every sale belongs to a named cashier"],
+    ["За цифрами — поездки и звонки", "Numbers mean trips and phone calls", "Выручка и прибыль по каждому магазину", "Revenue and profit for every store"],
+    ["На каждой кассе свой каталог", "Every register has its own catalog", "Каталог один на все кассы", "One catalog for every register"]
+  ];
+  var XS = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>', CS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>';
+  document.getElementById("pains-a").innerHTML = pains.map(function (p, i) { return '<div class="c"><span class="n">0' + (i + 1) + '</span><span class="i">' + XS + '</span>' + R(p[0], p[1]) + '</div>'; }).join("");
+  document.getElementById("pains-b").innerHTML = pains.map(function (p, i) { return '<div class="c"><span class="i">' + CS + '</span>' + R(p[2], p[3]) + '</div>'; }).join("");
+
+  /* flow */
+  var flow = [["Найти товар", "Find an item"], ["Добавить в чек", "Add to receipt"], ["Проверить итог", "Check the total"], ["Выбрать оплату", "Choose payment"], ["Готово", "Done"]];
+  document.getElementById("flow").innerHTML = flow.map(function (f, i) {
+    return (i ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' : '') + '<span class="st">' + R(f[0], f[1]) + '</span>';
+  }).join("");
+
+  /* day steps */
+  var steps = [
+    ["Вход и смена", "Sign-in and shift", "Личный PIN-код и открытие смены", "A personal PIN and opening the shift"],
+    ["Продажа", "Sale", "Штрихкод, быстрые товары и вес", "Barcode, quick items and weight"],
+    ["Оплата", "Payment", "Наличные, карта, Kaspi QR, смешанная или в долг", "Cash, card, Kaspi QR, split or on credit"],
+    ["Отложка и возврат", "Park and refund", "Чек можно отложить, возврат — по чеку", "Park a receipt, refund by receipt"],
+    ["Закрытие смены", "Closing the shift", "Пересчёт денег и сверка кассы", "Counting cash and reconciling"]
+  ];
+  document.getElementById("steps").innerHTML = steps.map(function (s, i) {
+    return '<div class="tile"><span class="n">0' + (i + 1) + '</span><h3>' + R(s[0], s[1]) + '</h3><p>' + R(s[2], s[3]) + '</p></div>';
+  }).join("");
+
+  /* galleries */
+  function shots(list, bar) {
+    return list.map(function (s) {
+      return '<figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>' + R(s[1], s[2]) + '</span></div><img src="img/' + s[0] + '.webp" width="1600" height="1000" loading="lazy" data-alt-ru="' + s[3] + '" data-alt-en="' + s[4] + '" alt=""></div><figcaption>' + R(s[3], s[4]) + '</figcaption></figure>';
+    }).join("");
+  }
+  var pos = [
+    ["pos-pin", "Вход", "Sign-in", "Вход по личному PIN-коду: после трёх ошибок касса блокируется на 5 минут", "Sign-in with a personal PIN: three wrong tries lock the register for 5 minutes"],
+    ["pos-open", "Открытие смены", "Opening a shift", "Открытие смены с пересчётом размена в денежном ящике", "Opening the shift by counting the float in the cash drawer"],
+    ["pos-sale", "Продажа", "Sale", "Чек на весь экран: штрихкод, весовой товар и крупные кнопки действий", "A full-screen receipt: barcodes, weighed items and large action buttons"],
+    ["pos-quick", "Быстрые товары", "Quick items", "Товары без штрихкода собраны в быстрые кнопки, окно можно не закрывать", "Items without a barcode sit on quick buttons, and the window stays open"],
+    ["pos-pay", "Оплата", "Payment", "Пять способов оплаты в одном окне, включая Kaspi QR и продажу в долг", "Five payment methods in one window, including Kaspi QR and selling on credit"],
+    ["pos-done", "Чек проведён", "Receipt done", "Сдача считается сама, чек уходит на печать и в ОФД", "Change is calculated automatically, the receipt goes to print and fiscal data"],
+    ["pos-parked", "Отложка", "Parked receipts", "Покупатель отошёл: чек можно отложить и обслужить следующего", "The customer stepped away: park the receipt and serve the next one"],
+    ["pos-refund", "Возврат", "Refund", "Возврат прямо по чеку: целиком или по отдельным позициям", "Refund straight from the receipt: whole or line by line"],
+    ["pos-shift", "Смена", "Shift", "Итоги смены: выручка, способы оплаты и денежные операции", "Shift summary: revenue, payment methods and cash operations"],
+    ["pos-close", "Закрытие смены", "Closing the shift", "Смену не закрыть, пока остались отложенные чеки или товары в чеке", "The shift can't close while parked receipts or open lines remain"],
+    ["pos-history", "История продаж", "Sales history", "История продаж за смену с фильтром по способу оплаты", "Shift sales history filtered by payment method"]
+  ];
+  var adm = [
+    ["adm-sales", "Продажи", "Sales", "Все чеки с фильтрами по кассе, кассиру, оплате и статусу", "Every receipt, filtered by register, cashier, payment and status"],
+    ["adm-sale-detail", "Чек", "Receipt", "Детали чека: позиции, скидки, оплата и история действий", "Receipt details: lines, discounts, payment and an action log"],
+    ["adm-goods", "Товары", "Products", "Каталог с ценами, остатками и статусами по всем кассам", "The catalog with prices, stock and status across registers"],
+    ["adm-good-edit", "Карточка товара", "Product card", "Карточка товара: штрихкоды, цены и НДС, остатки", "Product card: barcodes, prices and VAT, stock"],
+    ["adm-stock", "Склад", "Stock", "Склад: приход, перемещение, списание и инвентаризация", "Stock: receipts, transfers, write-offs and stocktakes"],
+    ["adm-stock-in", "Приход", "Goods receipt", "Приход по шагам: поставщик, позиции, проведение", "A goods receipt in steps: supplier, lines, posting"],
+    ["adm-stock-inv", "Инвентаризация", "Stocktake", "Инвентаризация сразу считает расхождения в штуках и деньгах", "A stocktake that counts gaps in units and money right away"],
+    ["adm-customers", "Контрагенты", "Counterparties", "Оптовые клиенты с БИН, прайс-группой, отсрочкой и долгом в списке", "Wholesale clients with BIN, price group, payment terms and debt in the list"],
+    ["adm-customer", "Карточка клиента", "Client card", "Карточка клиента: кредитный лимит, просрочка и история покупок", "Client card: credit limit, overdue payments and purchase history"],
+    ["adm-promos", "Скидки и акции", "Discounts and promos", "Акции, промокоды и бонусы с правилами и приоритетами", "Promotions, promo codes and bonuses with rules and priorities"],
+    ["adm-staff", "Сотрудники", "Staff", "Сотрудники с ролями, магазинами и кассами", "Staff with their roles, stores and registers"],
+    ["adm-staff-edit", "Сотрудник", "Employee", "Карточка сотрудника: роль, PIN, доступные магазины и кассы", "Employee card: role, PIN, allowed stores and registers"],
+    ["adm-reports", "Отчёты", "Reports", "Шесть отчётов за выбранный период с экспортом", "Six reports for any period, with export"],
+    ["adm-notifications", "Уведомления", "Notifications", "Уведомления по важности: смены, остатки, оплаты и офлайн-кассы", "Notifications by priority: shifts, stock, payments and offline registers"],
+    ["adm-settings", "Настройки", "Settings", "Настройки магазинов, касс, оплат, чека и устройств", "Settings for stores, registers, payments, receipts and devices"]
+  ];
+  document.getElementById("g-pos").innerHTML = shots(pos);
+  document.getElementById("g-adm").innerHTML = shots(adm);
+
+  /* POS decisions */
+  var dec = [
+    ['<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', "Продажа за кассиром", "A sale has an owner", "Имя кассира всегда в шапке, а владелец видит выручку, чеки и возвраты каждого", "The cashier's name is always in the header, and the owner sees each person's revenue, receipts and refunds"],
+    ['<path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 16 2 2 4-4"/>', "Расхождение с комментарием", "Gaps need a comment", "При недостаче или излишке смену не закрыть, пока кассир не объяснит причину", "With a shortage or surplus, the shift won't close until the cashier explains why"],
+    ['<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', "Поиск без ошибок", "Search that forgives", "Поиск ищет по названию и SKU и понимает английскую раскладку", "Search works by name and SKU and understands the English keyboard layout"],
+    ['<path d="M3 7h18v10H3z"/><path d="M7 7V5h10v2M8 12h8"/>', "Вес прямо на кассе", "Weight at the register", "Весовой товар вводится в чек в килограммах, цена за кило видна в строке", "Weighed items go into the receipt in kilograms, with the per-kilo price on the line"]
+  ];
+  document.getElementById("pos-dec").innerHTML = dec.map(function (d) {
+    var T=['tint-b','tint-g','tint-a','tint-v'];
+    return '<div class="tile s3 dec"><span class="ic ' + T[dec.indexOf(d)] + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d[0] + '</svg></span><h3>' + R(d[1], d[2]) + '</h3><p>' + R(d[3], d[4]) + '</p></div>';
+  }).join("");
+
+  /* roles table */
+  var Y = '<span class="yes" aria-label="да"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>', N = '<span class="no" aria-label="нет"></span>';
+  var cols = [["Роль", "Role"], ["Продажа", "Sale"], ["Возврат", "Refund"], ["Смена цены", "Price change"], ["Склад", "Stock"], ["Отчёты", "Reports"]];
+  var rows = [[["Кассир", "Cashier"], 1, 0, 0, 0, 0], [["Старший кассир", "Senior cashier"], 1, 1, 1, 0, 0], [["Кладовщик", "Stock keeper"], 0, 0, 0, 1, 0], [["Администратор", "Administrator"], 1, 1, 1, 1, 1], [["Владелец", "Owner"], 0, 0, 0, 1, 1]];
+  document.getElementById("roles-table").innerHTML = '<thead><tr>' + cols.map(function (c) { return '<th>' + R(c[0], c[1]) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.map(function (r) {
+    var AV=[['К','Ca','#EAF1FF','#2F6CF0'],['СК','SC','#DFF6F2','#0E8C7A'],['КЛ','SK','#FFF3DC','#C77700'],['А','A','#EFE9FF','#6A45E0'],['В','O','#E3F5EC','#12925A']][rows.indexOf(r)];
+    return '<tr><td><span class="av" style="background:'+AV[2]+';color:'+AV[3]+'">' + R(AV[0], AV[1]) + '</span>' + R(r[0][0], r[0][1]) + '</td>' + r.slice(1).map(function (v) { return '<td>' + (v ? Y : N) + '</td>'; }).join("") + '</tr>';
+  }).join("") + '</tbody>';
+
+  /* language */
+  var root = document.documentElement;
+  var titles = { ru: "Кейс Retail POS · Дана Орынбетова", en: "Retail POS case study · Dana Orynbetova" };
+  function apply(l) {
+    root.setAttribute("data-lang", l); root.setAttribute("lang", l); document.title = titles[l];
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === l)); });
+    document.querySelectorAll("img[data-alt-" + l + "]").forEach(function (img) { img.alt = img.getAttribute("data-alt-" + l); });
+  }
+  function initial() {
+    var h = (location.hash || "").replace("#", ""); if (h === "en" || h === "ru") return h;
+    try { var s = localStorage.getItem("case-lang"); if (s === "en" || s === "ru") return s; } catch (e) {}
+    return /^(ru|kk|uk|be)/.test((navigator.language || "ru").toLowerCase()) ? "ru" : "en";
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { var l = b.getAttribute("data-set-lang"); apply(l); try { localStorage.setItem("case-lang", l); } catch (e) {} });
+  });
+  apply(initial());
+
+  /* section nav */
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { var el = document.getElementById(b.getAttribute("data-go")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  });
+
+  /* progress + back to top */
+  var bar = document.querySelector(".top .progress"), tt = document.querySelector(".to-top");
+  function upd() { var max = root.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0; bar.style.setProperty("--p", p); tt.style.setProperty("--p", p); tt.classList.toggle("on", scrollY > innerHeight * .8); }
+  addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  tt.addEventListener("click", function () { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+
+
+  /* demo video: autoplay muted loop, own controls, chapters */
+  var vid = document.getElementById("demo-video"), pl = document.getElementById("player"), chs = [].slice.call(document.querySelectorAll("#chapters [data-t]"));
+  var fill = document.getElementById("p-fill"), track = document.getElementById("p-track"), cur = document.getElementById("p-cur"), dur = document.getElementById("p-dur"), ticks = document.getElementById("p-ticks");
+  var userPaused = false, touchT;
+  function mm(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
+  function state() { pl.classList.toggle("playing", !vid.paused); }
+  function toggle() { if (vid.paused) { userPaused = false; vid.play(); } else { userPaused = true; vid.pause(); } }
+  pl.querySelector(".p-center").addEventListener("click", toggle);
+  pl.querySelector(".p-toggle").addEventListener("click", toggle);
+  vid.addEventListener("click", function () { if (matchMedia("(hover: none)").matches && !pl.classList.contains("touched")) { pl.classList.add("touched"); clearTimeout(touchT); touchT = setTimeout(function () { pl.classList.remove("touched"); }, 2500); return; } toggle(); });
+  pl.querySelector(".p-fs").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else if (pl.requestFullscreen) pl.requestFullscreen(); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); });
+  vid.addEventListener("play", state); vid.addEventListener("pause", state);
+  vid.addEventListener("loadedmetadata", function () {
+    dur.textContent = mm(vid.duration);
+    ticks.innerHTML = chs.slice(1).map(function (b) { return '<i style="left:' + (+b.getAttribute("data-t") / vid.duration * 100) + '%"></i>'; }).join("");
+  });
+  vid.addEventListener("timeupdate", function () {
+    var t = vid.currentTime, d = vid.duration || 1, on = null;
+    fill.style.width = (t / d * 100) + "%"; cur.textContent = mm(t);
+    chs.forEach(function (b) { if (t >= +b.getAttribute("data-t") - .2) on = b; });
+    chs.forEach(function (b) { b.classList.toggle("on", b === on); });
+  });
+  function seek(e) { var r = track.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX); vid.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * (vid.duration || 0); }
+  var drag = false;
+  track.addEventListener("pointerdown", function (e) { drag = true; track.setPointerCapture(e.pointerId); seek(e); });
+  track.addEventListener("pointermove", function (e) { if (drag) seek(e); });
+  track.addEventListener("pointerup", function () { drag = false; });
+  track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") vid.currentTime += 5; if (e.key === "ArrowLeft") vid.currentTime -= 5; });
+  chs.forEach(function (b) { b.addEventListener("click", function () { vid.currentTime = +b.getAttribute("data-t"); userPaused = false; vid.play(); }); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { if (en[0].isIntersecting) { if (!userPaused) vid.play().catch(function () {}); } else if (!vid.paused) vid.pause(); }, { threshold: .35 }).observe(pl);
+  }
+  state();
+
+  /* galleries: arrows with disabled state, hidden when nothing to scroll */
+  document.querySelectorAll(".gallery-wrap").forEach(function (w) {
+    var g = w.querySelector(".gallery"), box = w.querySelector(".arrows"), prev = box.querySelector('[data-dir="-1"]'), next = box.querySelector('[data-dir="1"]');
+    function st() { var over = g.scrollWidth > g.clientWidth + 4; box.hidden = !over; if (!over) return; prev.disabled = g.scrollLeft <= 4; next.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4; }
+    [prev, next].forEach(function (b) { b.addEventListener("click", function () { var s = g.querySelector(".shot"); g.scrollBy({ left: (+b.getAttribute("data-dir")) * (s ? s.offsetWidth + 16 : g.clientWidth * .8), behavior: "smooth" }); }); });
+    g.addEventListener("scroll", st, { passive: true }); addEventListener("resize", st); addEventListener("load", st); st();
+  });
+})();
+</script>
+</body>
+</html>
